@@ -1,11 +1,12 @@
 {
-  "name": "cala-etapa-1",
+  "name": "cala-beauty-spa",
   "private": true,
   "type": "module",
   "scripts": {
     "assets": "node scripts/assets.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs",
+    "review": "node scripts/revisar.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/cormorant-garamond": "^5.3.1",

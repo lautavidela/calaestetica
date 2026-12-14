@@ -1,140 +1,47 @@
-import data from '../datos/cala.json' with { type: 'json' }
+import {
+  negocio,categorias,experiencias,carta,fotos,catLink,urlExperiencia,
+  num,icon,arrow,out,plus,exitButton,pin,external,reserve,logo,skip,disclaimer,line,photo,json,documentPage,html
+} from './comun.mjs'
 
-const { negocio, experiencias, categorias } = data
-const servicios = new Map(categorias.flatMap(c => c.servicios.map(s => [s.id, s.nombre])))
-const ubicacion = negocio.lugar
-const links = { ...negocio, whatsapp: negocio.whatsapp + '?text=' + encodeURIComponent(negocio.mensaje) }
-const external = (id, content, cls = 'link') =>
-  `<a class="${cls}" href="${links[id]}" target="_blank" rel="noopener noreferrer">${content}</a>`
-
-const svg = (drawing, w = 24, h = 24) =>
-  `<svg aria-hidden="true" focusable="false" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`
-const arrow = svg('<path d="M1 9h32m-7-7 7 7-7 7"/>',35,18)
-const outward = svg('<path d="M4 13 13 4M4 4h9v9"/>',17,17)
-const back = svg('<path d="M21 12H3m7-7-7 7 7 7"/>')
-const pin = svg('<path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>')
-const grid = svg('<path d="M2 2h7v7H2zm13 0h7v7h-7zM2 15h7v7H2zm13 0h7v7h-7z"/>')
-const plus = svg('<path d="M4 12h16M12 4v16"/>')
-const close = svg('<path d="M4 4l16 16M20 4 4 20"/>')
-const number = n => String(n).padStart(2, '0')
-const address = external('mapa', pin + `<span>${ubicacion}</span>`, 'location link')
-const socials = `<div class="socials">${external('instagram','Instagram' + outward)}${external('whatsapp','WhatsApp' + outward)}</div>`
-const reserve = (label='Reservá tu turno') => external('agendapro', label + outward, 'btn btn--primary')
-const category = key => experiencias.find(c => c.foto === key)
-const sample = key => category(key).seleccion.map(id => servicios.get(id))
-const logo = dark => `<img class="logo" src="assets/marca/cala${dark ? '-blanco':''}.svg" width="182" height="76" alt="CALA Beauty &amp; Spa">`
-const photo = (key, sizes, extra = '') => {
-  const alt = key === 'cala' ? 'Una cala blanca iluminada sobre fondo negro' : category(key).alt
-  const base = 'assets/fotos/' + key
-  return `<img data-source="stand-in" data-subject="${key}" alt="${alt}" width="1024" height="1536" src="${base}-640.webp"
-    srcset="${base}-320.webp 320w, ${base}-640.webp 640w, ${base}-1024.webp 1024w" sizes="${sizes}" ${extra}>`
-}
-const offers = key => `<h2>${category(key).nombre}</h2><ul>${sample(key).map(n=>`<li>${n}</li>`).join('')}</ul>`
-const trigger = (text, cls='link') => `<button type="button" class="${cls}" data-open aria-haspopup="dialog">${text}</button>`
-const skip = '<a class="skip-link" href="#top">Saltar al contenido</a>'
-
-export const pages = [
-  ['index','Propuestas web',null,'rostro','#faf9f6'],
-  ['belleza','La belleza','de ser vos.','rostro','#29170e'],
-  ['esencia','Florecé en','tu esencia.','cala','#030303'],
-  ['momento','Un momento.','Para vos.','cabello','#f5efe7']
+const locationLink=external('mapa',pin+'<span>'+negocio.lugar+'</span>','location link')
+const socials=`<div class="socials">${external('instagram','Instagram'+out)}${external('whatsapp','WhatsApp'+out)}</div>`
+const navigation=[
+  ['#inicio','Inicio'],['#cala','CALA'],['#experiencias','Experiencias'],
+  [catLink(),'Tratamientos'],['#contacto','Contacto']
 ]
+const navItems=navigation.map(([href,label])=>`<a href="${href}">${label}</a>`).join('')
+const menu=icon('<path d="M2 8h20M2 16h14"/>')
+const openButton=(id,label,cls)=>`<button class="${cls} link" aria-haspopup="dialog" aria-expanded="false" aria-controls="${id}" data-open="${id}">${label}</button>`
+const header=`<header class="nav" id="inicio"><div class="mast wrap">${skip}
+  ${openButton('menu',menu+'Menú','return')}
+  ${logo()}
+  ${openButton('servicios','Servicios'+plus,'services')}
+</div></header>
+<div class="ribbon" hidden>
+  <div class="wrap">${openButton('menu',menu+'Menú','return')}
+    <a href="#inicio" aria-label="CALA · Volver al inicio">${logo()}</a>
+    ${external('agendapro','Reservar'+out)}
+  </div>
+</div>`
 
-function selector() {
-  return `${skip}<header class="mast wrap">
-    <h1 class="caps">${grid}Propuestas web</h1>
-    ${logo(false)}
-    ${address}
-  </header>
-  <main id="top" class="covers wrap" tabindex="-1">
-    ${pages.slice(1).map(([file,a,b,key],i)=>`<a href="${file}.html" class="cover cover-${file}" aria-label="Ver propuesta ${i+1}. ${a} ${b}">
-      ${photo(key,'(max-width: 680px) 100vw, (max-aspect-ratio: 1/1) 65vw, 45vw','fetchpriority="high"')}
-      <span class="folio">${number(i+1)}</span>
-      <span class="cover-copy">
-        <span class="cover-title">${a}<em>${b}</em></span>
-        <span class="view caps">Ver propuesta ${arrow}</span>
-      </span>
-    </a>`).join('')}
-  </main>
-  ${footer(true)}`
-}
-
-function footer(index = false) {
-  const tag = index ? 'footer' : 'div'
-  return `<${tag} class="credits${index ? ' wrap' : ''}">
-    ${index ? '' : address}
-    <small>${index ? 'Propuesta web' : 'Demo'} no oficial <span>·</span> Imágenes conceptuales</small>
-    ${socials}
-  </${tag}>`
-}
-
-function header(dark) {
-  return `<header class="nav"><div class="mast wrap">${skip}
-    <a class="return link" href="index.html">${back}Propuestas</a>
-    ${logo(dark)}
-    ${trigger('Servicios' + plus,'services link')}
-  </div></header>`
-}
-
-function options(keys, type, initial) {
-  return `<div class="options ${type}" role="group" aria-label="Elegí tu experiencia">
-    ${keys.map((key,i) => {
-      const {nombre} = category(key)
-      const label = type === 'universes' ? key[0].toUpperCase()+key.slice(1) : nombre
-      return `<button type="button" data-key="${key}" aria-pressed="${key===initial}">
-        ${type==='universes' ? '' : `<span aria-hidden="true" class="num">${number(i+1)}</span>`}
-        <span>${label}</span>${type==='universes' ? '' : arrow}
-      </button>`
-    }).join('')}
-  </div>`
-}
-
-const keys = experiencias.map(c=>c.foto)
-function dialog() {
-  return `<dialog aria-labelledby="services-title">
-    <div class="showcase">
-      <div class="dialog-visual swap"></div>
-      <div class="dialog-body">
-        <div class="dialog-top">
-          <h2 id="services-title">Servicios de CALA</h2>
-          <button type="button" aria-label="Cerrar servicios" data-close autofocus>${close}</button>
-        </div>
-        <div class="dialog-list">
-        ${experiencias.map(({foto,nombre})=>`<button type="button" data-key="${foto}" aria-pressed="false">
-          <span>${nombre}</span>${arrow}
-          <span class="examples">${sample(foto).join(' · ')}</span>
-        </button>`).join('')}
-        </div>
-        <div class="dialog-actions">${reserve()}${external('whatsapp','WhatsApp' + outward)}</div>
+function panel(id,title,items,key){
+  return `<dialog id="${id}" class="panel" aria-labelledby="${id}-title">
+    <div class="panel-grid">
+      <div class="swap panel-art">${photo(key)}</div>
+      <div class="panel-content">
+        <div class="panel-top"><h2 id="${id}-title">${title}</h2>${exitButton('Cerrar '+title)}</div>
+        <nav aria-label="${title}">${items}</nav>
+        <div class="panel-bottom">${reserve()}${id==='menu'?external('whatsapp','WhatsApp'+out):line(catLink(),'Ver todos')}</div>
       </div>
     </div>
   </dialog>`
 }
 
-function belleza() {
-  return `<div class="layer portrait swap" data-moment="picture-develops">
-    <img src="assets/fotos/portada-1672.webp" fetchpriority="high" width="1672" height="941" data-source="stand-in" data-subject="rostro" alt="Retrato a contraluz con los ojos cerrados y un mechón sobre el rostro">
-  </div>
-  <div class="wrap composition">
-    <h1 data-enter-whole><span>La <em>belleza</em></span> <span>de ser <em>vos.</em></span></h1>
-    <div class="portrait-book">
-      <p>Estética integral y bienestar <br>en General Alvear.</p>
-      ${reserve('Reservá tu momento')}
-    </div>
-    <div class="portrait-nav">
-      ${options(['rostro','cabello','manos','cuerpo'],'universes','rostro')}
-      <div class="portrait-detail" aria-live="polite" aria-atomic="true">
-        <p>${sample('rostro').join(' · ')}</p>
-      </div>
-    </div>
-    ${footer()}
-  </div>`
-}
-
-function esencia() {
-  return `<div class="bloom" aria-hidden="true">
+function hero(){
+  return `<section class="hero" data-enter>
+  <div class="bloom" aria-hidden="true">
     ${photo('cala','(max-width: 760px) 96vw, 70vh','fetchpriority="high"')}
-    <div class="glimpse">${photo('rostro','(max-width: 760px) 96vw, 70vh','fetchpriority="low"')}</div>
+    <div class="glimpse">${photo('rostro-inicio','(max-width: 760px) 96vw, 70vh','fetchpriority="low"')}</div>
   </div>
   <div class="wrap composition">
     <h1 data-enter-whole><span>Florecé</span> <span><i>en tu</i> esencia.</span></h1>
@@ -142,71 +49,158 @@ function esencia() {
       <p>Estética integral, belleza<br>y bienestar en General Alvear.</p>
       ${reserve()}
     </div>
-    ${trigger(`<span class="bud">${photo('cuerpo','96px')}</span><span>Descubrí tu momento</span>${arrow}`,'discover')}
-    ${footer()}
-  </div>`
+    <a href="#experiencias" class="discover"><span class="bud">${photo('cuerpo','96px')}</span><span>Descubrí tu momento</span>${arrow}</a>
+    <div class="credits">${locationLink}${disclaimer}${socials}</div>
+  </div>
+</section>`
 }
 
-function momento() {
-  return `<div class="wrap composition">
-    <h1 data-enter-whole>Un momento. <em>Para vos.</em></h1>
-    <div class="experience-list">
-      <p class="caps">Elegí tu experiencia</p>
-      ${options(keys,'experience','cabello')}
-    </div>
-    <div class="spread">
-      <div class="main-photo swap" data-moment="picture-develops">
-        ${photo('cabello','(max-width:720px) 65vw, 36vw','fetchpriority="high"')}
+function introduction(){
+  return `<section class="paper intro" id="cala" data-moment="word-highlight">
+    <div class="wrap">
+      <h2>La esencia <em>de CALA.</em></h2>
+      <div class="intro-petal">${photo('pliegue','(max-width:680px) 40vw, 23vw')}</div>
+      <div class="intro-face">${photo('rostro','(max-width:680px) 66vw, 33vw')}</div>
+      <div class="intro-copy">
+        <p class="mo-wh__text">Un corte de pelo, el cuidado de tu piel o una pausa para un masaje. <strong>Un lugar para vos.</strong></p>
+        <p>En General Alvear reunimos estética facial y corporal, peluquería unisex y belleza de manos y pies en un mismo espacio.</p>
+        ${line('#experiencias','Conocé las experiencias')}
       </div>
-      <div class="inset-photo swap">${photo('manos','(max-width:680px) 45vw, (max-width:960px) 19vw, 26vw')}</div>
     </div>
-    <div class="appointment">
-      <div class="selection" aria-live="polite" aria-atomic="true">${offers('cabello')}</div>
-      ${reserve()}
-    </div>
-    <p class="place-line">Estética integral y bienestar</p>
-    ${footer()}
-  </div>`
+  </section>`
 }
 
-export function render([file, a, b, key, color]) {
-  const title = [a,b].filter(Boolean).join(' ') + ' | ' + negocio.nombre
-  const desc = 'Propuesta web no oficial de estética integral y bienestar en ' + ubicacion + '. Imágenes conceptuales.'
-  const content = {belleza, esencia, momento}[file]
-  const index = file==='index'
-  const current = file==='momento' ? 'cabello' : 'rostro'
-  return `<!doctype html>
-<html lang="es-AR" data-type="place" data-radius="sharp" data-buttons="arrow" data-motion="live">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
-  <meta name="page-type" content="place">
-  <meta name="page-kind" content="place">
-  <meta name="site-kind" content="other">
-  <title>${title}</title>
-  <meta name="description" content="${desc}">
-  <meta name="theme-color" content="${color}">
-  <meta property="og:title" content="${title}">
-  <meta property="og:description" content="${desc}">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/fotos/${key}-1024.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/marca/flor.svg">
-  <link rel="stylesheet" href="assets/motion/motion.css">
-  <link rel="stylesheet" href="assets/cala.css">
-  ${index?'':`<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <script defer src="assets/cala.js"></script>`}
-</head>
-<body class="${file}" data-current="${current}">
-  ${index ? selector() : `${header(file!=='momento')}
+const universos=experiencias.map(e=>({
+  ...e,alt:fotos[e.foto].alt,url:urlExperiencia(e),
+  ejemplos:e.seleccion.map(id=>carta.find(s=>s.id===id)).map(s=>({nombre:s.nombre,url:catLink('tratamiento',s.slug)}))
+}))
+function showcase(){
+  const first=universos.find(e=>e.foto==='cabello')
+  return `<section class="paper showcase" id="experiencias">
+    <div class="wrap">
+      <h2>El arte de <em>cuidarte.</em></h2>
+      <div class="universes" role="group" aria-label="Elegí una experiencia">
+        ${universos.map((e,i)=>`<button data-choice="${i}" aria-pressed="${e===first}"><span>${num(i+1)}</span>${e.nombre}${arrow}</button>`).join('')}
+      </div>
+      <div class="swap showcase-art">${photo(first.foto,'(max-width:680px) 100vw, 35vw')}</div>
+      <div class="showcase-description">
+        <div class="selection" aria-live="polite" aria-atomic="true">
+          <h3>${first.titulo}</h3>
+          <p>${first.descripcion}</p>
+          <div class="samples">${first.ejemplos.map(s=>`<a href="${s.url}">${s.nombre}</a>`).join('')}</div>
+        </div>
+        ${line(first.url,'Ver tratamientos','explore')}
+        ${external('whatsapp','Consultar por WhatsApp'+out)}
+      </div>
+    </div>
+  </section>`
+}
+const carouselControls=(label)=>`<button aria-label="${label} anterior" data-step="-1">${arrow}</button><button aria-label="${label} siguiente" data-step="1">${arrow}</button>`
+function sculpture(){
+  return `<section class="petal dark" id="flor">
+    <div class="wrap">
+      <h2>Cada pétalo,<br> <em>una experiencia.</em></h2>
+      <div class="sculpture" aria-hidden="true">
+        ${photo('cala','(max-width:680px) 99vw, 70vw')}
+        <div class="petal-window swap">${photo('mirada','(max-width:680px) 120vw, 75vw')}</div>
+      </div>
+      <div class="flower-choice">
+        <div class="controls">${carouselControls('Experiencia')}<span class="counter">01 / 08</span></div>
+        <p aria-live="polite">Mirada</p>
+        ${line(universos[1].url,'Explorá esta experiencia')}
+      </div>
+    </div>
+  </section>`
+}
+
+function details(){
+  const chapters=[['mirada','El trazo de una ceja'],['manos','El brillo del esmalte'],['cabello','La luz entre las ondas']]
+  return `<section class="paper macro" id="detalles" data-moment="photo-chapters">
+    <div class="wrap mo-ph">
+      <h2 class="mo-ph__head">La belleza está en <em>los detalles.</em></h2>
+      <ol class="mo-ph__list">${chapters.map(([key,label])=>`<li class="mo-ph__ch">
+        <div class="mo-ph__pic">${photo(key,'92vw')}</div>
+        <h3>${label}</h3></li>`).join('')}</ol>
+    </div>
+  </section>`
+}
+
+function technology(){
+  return `<section class="dark tech" id="tecnologia">
+    <div class="wrap">
+      <div class="tech-image">${photo('cristal','(max-width:680px) 98vw, 48vw')}</div>
+      <h2>Cuidado <em>y tecnología.</em></h2>
+      <div class="tech-text">
+        <p>Explorá las opciones por zona o consultá con CALA qué tratamiento es adecuado para vos.</p>
+        <div class="tech-index">${[6,1,5,4,9,10].map(i=>line(catLink('categoria',categorias[i].slug),categorias[i].nombre)).join('')}</div>
+        ${external('whatsapp','Consultar con CALA'+out)}
+      </div>
+    </div>
+  </section>`
+}
+
+function portal(){
+  return `<section class="portal" id="tratamientos">
+    <div class="wrap">
+      <a class="door" href="${catLink()}">
+        <span class="door-art" aria-hidden="true">${photo('pliegue','(max-width:680px) 95vw, 58vw')}${photo('cuerpo','(max-width:680px) 95vw, 58vw')}</span>
+        <h2>Descubrí <em>tu momento.</em></h2>
+        <span class="enter">Entrá a la carta ${arrow}</span>
+      </a>
+      ${line(catLink(),'Ver todos los tratamientos')}
+    </div>
+  </section>`
+}
+function booking(){
+  return `<section class="paper booking" id="turnos">
+    <div class="wrap">
+      <div class="book-photo">${photo('portada')}</div>
+      <h2>Tu momento <em>empieza acá.</em></h2>
+      <div class="booking-copy">
+        <p>Elegí tu tratamiento y consultá los horarios disponibles en AgendaPro. Ahí podés confirmar tu turno.</p>
+        ${reserve()}
+        ${external('whatsapp','¿Tenés alguna consulta?'+out)}
+      </div>
+    </div>
+  </section>`
+}
+
+function contact(){
+  return `<section class="dark contact" id="contacto">
+    <div class="wrap">
+      <h2>Encontranos <em>en General Alvear.</em></h2>
+      <div class="last-flower">${photo('cala','(max-width:680px) 100vw, 55vw')}</div>
+      <div class="contact-links">
+        ${external('mapa','Google Maps'+out)}
+        ${external('whatsapp','WhatsApp · '+negocio.telefono+out)}
+        ${external('instagram','Instagram'+out)}
+        ${reserve('Reservá en AgendaPro')}
+      </div>
+      <p>Mendoza, Argentina</p>
+    </div>
+  </section>`
+}
+
+export function landing(){
+  const serviceLinks=universos.map((e,i)=>`<a data-image="${e.foto}" href="${e.url}"><span>${num(i+1)}</span>${html(e.nombre)}${arrow}</a>`).join('')
+  return documentPage(false,`${header}
   <main id="top" tabindex="-1">
-    <section class="hero" data-enter>
-      ${content()}
-    </section>
+    ${hero()}${introduction()}${showcase()}${sculpture()}${details()}
+    ${technology()}${portal()}${booking()}${contact()}
   </main>
-  ${dialog()}
-  <script type="application/json" id="experiences">${JSON.stringify(experiencias.map(({foto,nombre,alt})=>({foto,nombre,alt,items:sample(foto)})))}</script>`}
-</body>
-</html>`
+  <footer class="end dark"><div class="wrap">
+    <nav aria-label="Pie de página">${navItems}</nav>
+    <a href="#inicio" class="wordmark">${logo(true,'',true)}</a>
+    <div class="end-contact">
+      <div><p>Estética integral, belleza y bienestar</p><p>${negocio.lugar}, Argentina</p></div>
+      ${external('mapa','Google Maps'+out)}
+      ${external('whatsapp','WhatsApp · '+negocio.telefono+out)}
+      ${external('instagram','Instagram'+out)}
+      ${external('agendapro','AgendaPro'+out)}
+    </div>
+    <div class="legal">${disclaimer}${line('#inicio','Volver arriba')}</div>
+  </div></footer>
+  ${panel('menu','Menú',navItems,'perfil')}
+  ${panel('servicios','Servicios',serviceLinks,'rostro')}
+  ${json(universos)}`)
 }

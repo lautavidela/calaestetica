@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { basename } from 'node:path'
 import sharp from 'sharp'
 import { vectorize, ColorMode, Hierarchical, PathSimplifyMode } from '@neplex/vectorizer'
 
@@ -42,11 +43,13 @@ for (const [scope, family, weight, styles] of families) {
 }
 
 const prompts = JSON.parse(await readFile('arte/prompts.json','utf8'))
-for (const [name, prompt] of Object.entries(prompts)) {
+const { fotos } = JSON.parse(await readFile('datos/cala.json','utf8'))
+for (const [name, {original}] of Object.entries(fotos)) {
+  const prompt = prompts[basename(original,'.png')]
   const widths = name === 'portada' ? [1672] : [320, 640, 1024]
   for (const width of widths) {
     const output = 'assets/fotos/' + name + '-' + width + '.webp'
-    await sharp('arte/generado/' + name + '.png')
+    await sharp(original)
       .resize({width, withoutEnlargement:true})
       .withExif({IFD0:{ImageDescription:prompt, Software:'OpenAI ImageGen'}})
       .webp({quality: width > 700 ? 88 : 83, effort:5}).toFile(output)

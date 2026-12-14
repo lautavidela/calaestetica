@@ -145,6 +145,14 @@ components:
 
 # Sistema visual de CALA Beauty & Spa
 
+## Extensión aprobada · Florecé en tu esencia
+
+La portada definitiva es Esencia. La cala monumental, los titulares partidos en Italiana y Cormorant, el fondo negro, el logo central y los controles en DM Sans se conservan. Menú ocupa el lugar de Propuestas y Servicios abre un índice fotográfico de ocho universos. El visitante llega a la carta desde ese índice, desde las experiencias o desde la flor interactiva. El pie reúne los canales comerciales y la navegación.
+
+En la carta se usan las mismas tipografías sobre blanco. Once categorías de AgendaPro conservan su propio orden. La búsqueda se combina con una columna de categorías en escritorio y una lista desplegable en celular. Cada ficha abre con el nombre del servicio, la categoría, los datos disponibles y las dos acciones de contacto. Los retratos de servicios van en blanco y negro. El hero conserva su color original.
+
+La [guía de la etapa actual](docs/etapa-2/direccion.md) describe las nueve secciones. Las referencias al selector, las tres propuestas y el diálogo de siete categorías que siguen documentan exclusivamente la exploración de la primera etapa.
+
 ## Overview
 
 **«Retratos y pétalos a escala de revista»**

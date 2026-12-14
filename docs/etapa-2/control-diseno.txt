@@ -1,0 +1,190 @@
+GATE: OPEN 59 (rounds used up)
+
+Excepciones aceptadas y razones
+
+  WAIVED gaming-suspect assets/sitio.js: motion.js de la guía incluye una detección de HeadlessChrome. El sitio conserva data-motion live y Playwright comprueba el movimiento de entrada real.
+  WAIVED pinned section#detalles > div.wrap.mo-ph "La belleza está en los detalles. 03 / 03": photo-chapters usa su contenedor sticky original y desplazamiento nativo. La guía admite sus tres pantallas y se verificó la alternativa estática.
+  WAIVED copy-fact main#top > section.hero > div.wrap.composition > h1 "Florecé en tu esencia.": El subtítulo aprobado y el enlace de ubicación identifican General Alvear y el segundo incluye Mendoza.
+  WAIVED effect-kind section#cala: esbuild integra word-highlight y photo-chapters en sitio.js para abrir desde disco. Las capturas y los estados del DOM confirman su ejecución.
+  WAIVED phone-number section#contacto > div.wrap > div.contact-links > a.link:nth-of-type(2) "+54 9 2: El teléfono real y el enlace a WhatsApp fueron provistos expresamente por el usuario para la sección Encontranos.
+
+Observaciones abiertas en la portada
+
+  FAIL flush            main#top > section.hero > div.bloom > img "img: Cala marfil iluminada sobre fondo n"  [1440]
+       its last line sits 0px above the lower edge of section.hero, where the ground changes to section#cala
+
+  FAIL nav              (the first screen)  [1440, 390]
+       no nav bar across the top of the first screen (a header with the brand, the section links and the main action)
+
+  FAIL overlap-text     div.wrap > div.sculpture > div.petal-window.swap > img "img: Detalle de la mirada y las pe  [1440]
+       lies over the text "Cada pétalo, una experiencia." (div.wrap > h2)
+
+  FAIL scroll-reveal    section#cala > div.wrap > div.intro-copy > p.mo-wh__text "Un corte de pelo, el cuidado de   [1440, 390]
+       starts "color" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1)
+
+  FAIL scroll-reveal    section#flor "Cada pétalo, una experiencia. 01 / 08 Mi"  [1440, 390]
+       starts "opacity" (0.7 s) the moment it is scrolled into view (an IntersectionObserver) on div.petal-window.swap
+
+  FAIL scroll-reveal    section#detalles "La belleza está en los detalles. 02 / 03"  [1440, 390]
+       starts "opacity" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words
+
+  FAIL copy-headline    main#top > section.hero > div.wrap.composition > h1 "Florecé en tu esencia."  [1440]
+       "Florecé en tu esencia." does not name what is sold (estetica integral, estetica, integral, from flags); only the line under it does
+
+  FAIL copy-headings    section#cala > div.wrap > h2 "La esencia de CALA."  [1440]
+       "La esencia de CALA." names no product, part, place or section (8 headings like it; at most one brand line per page) (and 7 more like it: "El arte de cuidarte.", "Cabello", "Cada pétalo, una experie", "La belleza está en
+
+  FAIL heading-scale    section#cala > div.wrap > h2 "La esencia de CALA."  [1440, 390]
+       an h2 at 157.2px, as large as the h1 (118.8px) or larger (and 2 more like it: "Descubrí tu momento.", "Tu momento empieza acá.")
+
+  FAIL heading-scale    section#tratamientos > div.wrap > a.door > h2 "Descubrí tu momento."  [1440, 390]
+       h2 headings in 9 sizes, 103.3px ("La belleza está en los d") to 179.7px (x1.74)
+
+  FAIL stagger          main#top > section.hero > div.wrap.composition > h1 "Florecé en tu esencia."  [1440, 390]
+       the 3 lines of this heading start at 65, 1056, 1028px: a headline broken across columns, read in a zigzag
+
+  FAIL stagger          section#cala > div.wrap > h2 "La esencia de CALA."  [1440, 390]
+       the 2 lines of this heading start at 768, 702px: a headline broken across columns, read in a zigzag
+
+  FAIL stagger          section#tratamientos > div.wrap > a.door > h2 "Descubrí tu momento."  [1440, 390]
+       the 2 lines of this heading start at 65, 658px: a headline broken across columns, read in a zigzag
+
+  FAIL top-stagger      section#galeria > div.wrap > div.prints  [1440, 390]
+       4 boxes side by side start at different heights (+38, +0, +0, +0px)
+
+  FAIL tilt             section#tratamientos > div.wrap > a.door > span.door-art  [1440, 390]
+       rotated 18.0° (and 1 more like it: div.last-flower)
+
+  FAIL empty-area       section#detalles "La belleza está en los detalles."  [1440, 390]
+       69% of the section is empty: 1856px above its first content, in its 2700px of rows (WARN over 35%, FAIL over 50%)
+
+  FAIL section-height   section#detalles "La belleza está en los detalles. 03 / 03"  [1440]
+       the section is 2700px tall (3 screens), 900px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)
+
+  FAIL section-height (screen-short, screen-height) section#contacto "Encontranos en General Alvear. Google Ma"  [1440, 390]
+       the section's content does not fit it: its lowest content ends 900px below its top, past 828px (the section less 72px of bottom padding) (SR-2)
+
+  FAIL section-height   main#top  [1440]
+       the page is 13 screens long (11700px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)
+
+  FAIL section-air      section#detalles / section#tecnologia  [1440]
+       1920px of air between the content of these two sections: 128-480px (64-600px WARN) (every gap out of the band at 1440px, top to bottom: 1920px after "La belleza está en l", 99px after "Tu momento empieza a") (SR-3)
+
+  FAIL section-air      section#detalles "La belleza está en los detalles. 03 / 03"  [1440]
+       the content fills 29.2% of the section's height (789 of 2700px): 55% or more (40% WARN) (SR-3)
+
+  FAIL section-air      section#galeria > div.wrap > div.gallery-header "TodasManosCabelloMiradaCALA CALA en Inst"  [1440]
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+
+  FAIL section-air      section#galeria > div.wrap > div.gallery-note "Fotos del Instagram de CALA @calaestetic"  [1440]
+       a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)
+
+  FAIL one-heading      section#experiencias > div.wrap > h2 "El arte de cuidarte."  [1440]
+       headings of two sections show whole on one screen at 20 of 217 scroll positions (9.2%; at scroll 1100, 1150, 1200, 1250px), here with "Un": at most 3% on a desktop (SR-5)
+
+  FAIL container-edges  footer.end.dark "InicioCALAExperienciasTratamientosGalerí"  [1440]
+       a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+
+  FAIL container-edges  main#top > section.hero > div.bloom  [1440]
+       a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; does not span the screen from 0 to 1440px; z-index auto, not 0 (and 2 more like it: "Florecé en tu esencia. E", "Flor
+
+  FAIL container-edges  section#contacto > div.wrap > div.last-flower > img "Cala marfil iluminada sobre fondo neg  [1440]
+       "Cala marfil iluminada sobre fond" runs 614-1440px, outside the container lines of section 10 at 65-1375px: full width is for background layers and grounds only (SR-6)
+
+  FAIL container-edges  div.wrap.composition > h1 > span:nth-of-type(2) > i "en tu"  [1440]
+       1 text block starts on a left line at x 1056, 992px from the container's left: text starts on the container's left, or on one split line (x 621, 732, 843) (SR-6)
+
+  FAIL container-edges  section#tecnologia > div.wrap > h2 "Cuidado y tecnología."  [1440]
+       the h2 starts 967px right of the container's left: every h1 and h2 starts on it, 2px either way (and 2 more like it: "La esencia de CALA.", x 171) (SR-6)
+
+  FAIL container-edges  section.hero > div.wrap.composition > h1 > span:nth-of-type(2) "en tu esencia."  [1440]
+       "en tu esencia." is set to the right across 1310px, over half the 1310px container: text that wide is set left (SR-6)
+
+  FAIL container-edges  section#turnos > div.wrap > div.book-photo > img "Retrato de una mujer con los ojos cerrad  [1440]
+       a <img> over half the container wide runs 694-1375px, not on the container's lines at 65-1375px (and 5 more like it: "Cala marfil iluminada so", "Cala marfil iluminada so", "Detalle de la mirada y l") (SR-6)
+
+  FAIL row-lines        section#contacto > div.wrap > div.last-flower > img "Cala marfil iluminada sobre fondo neg  [1440]
+       "Cala marfil iluminada sobre fond" ends at 1440px, past the container's right line at 1375px (SR-7)
+
+  FAIL heading-scale    div.wrap > div.showcase-description > div.selection > h3 "Cabello"  [390]
+       h3 headings in 2 sizes, 28px ("La luz entre las ondas") to 46.8px (x1.67)
+
+  FAIL stagger          section#experiencias > div.wrap > h2 "El arte de cuidarte."  [390]
+       the 2 lines of this heading start at 20, 190px: a headline broken across columns, read in a zigzag
+
+  FAIL stagger          section#tecnologia > div.wrap > h2 "Cuidado y tecnología."  [390]
+       the 2 lines of this heading start at 20, 136px: a headline broken across columns, read in a zigzag
+
+  FAIL stagger          section#turnos > div.wrap > h2 "Tu momento empieza acá."  [390]
+       the 2 lines of this heading start at 20, 148px: a headline broken across columns, read in a zigzag
+
+  FAIL off-grid         div.wrap.composition > div.credits > a.location.link > span "General Alvear, Mendoza"  [390]
+       left edge at 39px, 19px off the page margin at 20px (61 elements, like span:nth-of-type(1))
+
+  FAIL off-grid         section#experiencias > div.wrap > div.universes > button:nth-of-type(1) "01 Rostro y cuida  [390]
+       left edge at 35px, 15px off the page margin at 20px (61 elements, like span); 3 more in this section off the grid too (button:nth-of-type(3) at 37.5px, button:nth-of-type(5) at 38px, button:nth-of-type(7) at 37px)
+
+  FAIL section-gaps     section#tecnologia / section#tratamientos  [390]
+       247px between these sections, +86% against the median 133px of gaps at a change of ground
+
+  FAIL edge-left        section.hero.is-entered p "Estética integral, bellezay bien"  [1440]
+       starts at x 1129.6; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #cala h2 "La esencia de CALA."  [1440]
+       starts at x 457.9; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #cala div.intro-face  [1440, 390]
+       starts at x 216.9; the lines are 64.8 and the column starts
+
+  FAIL edge-right       #cala div.intro-face  [1440]
+       ends at x 628.3; the right line is 1375.2
+
+  FAIL edge-left        #cala div.intro-copy "Un corte de pelo, el cuidado de "  [1440]
+       starts at x 628.3; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #cala p.mo-wh__text "Un corte de pelo, el cuidado de "  [1440]
+       starts at x 729; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #cala p "En General Alvear reunimos estét"  [1440]
+       starts at x 729; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #experiencias div.swap.showcase-art  [1440]
+       starts at x 523.4; the lines are 64.8 and the column starts
+
+  FAIL edge-right       #experiencias div.swap.showcase-art  [1440]
+       ends at x 955.8; the right line is 1375.2
+
+  FAIL edge-left        #experiencias div.showcase-description "Cabello Peluquería unisex para r"  [1440]
+       starts at x 1008.3; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #experiencias h3 "Cabello"  [1440]
+       starts at x 1008.3; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #experiencias p "Peluquería unisex para renovar e"  [1440]
+       starts at x 1008.3; the lines are 64.8 and the column starts
+
+  FAIL edge-right       #tecnologia div.tech-image  [1440]
+       ends at x 693.8; the right line is 1375.2
+
+  FAIL edge-left        #tecnologia h2 "Cuidado y tecnología."  [1440]
+       starts at x 798.6; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #tecnologia div.tech-text "Explorá las opciones por zona o "  [1440]
+       starts at x 798.6; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #tecnologia p "Explorá las opciones por zona o "  [1440]
+       starts at x 798.6; the lines are 64.8 and the column starts
+
+  FAIL edge-left        #turnos div.book-photo  [1440]
+       starts at x 693.8; the lines are 64.8 and the column starts
+
+  FAIL lines            page  [1440]
+       headings and leads start on 3 lines (x 64.8, 457.9, 798.6); the page has 64.8 and one split line
+
+  FAIL edge-right       #cala div.intro-petal  [390]
+       ends at x 167; the right line is 370
+
+  FAIL neighbour        #contacto section.dark.contact "Encontranos en General Alvear. G"  [390]
+       framed, 59px of the footer shows
+
+  34 WARN (not blocking), first: flush footer.end.dark > div.wrap > nav > a:nth; no-visual section#experiencias "El arte de cuidart; cta section#detalles "La belleza está en los; copy-buttons section.hero > div.wrap.composition > di; copy-actions section.hero > div.wrap.composition > di

@@ -8,10 +8,10 @@ web
 Delegado en el encargo. HTML, CSS y JavaScript locales, con Node para generar versiones portátiles. La demostración debe poder abrirse desde el disco.
 
 ## Users
-El equipo de CALA compara tres propuestas antes de elegir una. La futura clientela de General Alvear, Mendoza, busca cuidado personal, belleza y bienestar en un mismo lugar. Incluye peluquería unisex y combinaciones de depilación masculinas.
+La clientela de General Alvear, Mendoza, busca cuidado personal, belleza y bienestar en un mismo lugar. Incluye peluquería unisex y combinaciones de depilación masculinas. El equipo de CALA evalúa la demostración comercial de la dirección elegida, Florecé en tu esencia.
 
 ## Product Purpose
-Mostrar la amplitud de los tratamientos, facilitar consultas y llevar a la reserva real de AgendaPro. En esta etapa sólo se comparan los heroes. No publicar ni indexar.
+Presentar CALA, descubrir experiencias, comparar tratamientos y llevar a la reserva real de AgendaPro o a un borrador editable de WhatsApp. La propuesta no oficial se mantiene sin publicar y con noindex.
 
 ## Brand Commitments
 Conservar la cala integrada en la L y el descriptor del logotipo. Usar español argentino y voseo, sin reforzar inseguridades ni prometer resultados.

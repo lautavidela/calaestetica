@@ -1,15 +1,8 @@
-@import "./vendor/picture-develops/moment.css";
 @import "./styles/base.css";
-@import "./styles/indice.css";
-@import "./styles/belleza.css";
 @import "./styles/esencia.css";
-@import "./styles/momento.css";
-@import "./styles/servicios.css";
-
-@media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
+@import "./vendor/word-highlight/moment.css";
+@import "./vendor/photo-chapters/moment.css";
+@import "./styles/site.css";
+@import "./styles/sections.css";
+@import "./styles/responsive.css";
+@import "./styles/reduced.css";

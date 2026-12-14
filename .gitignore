@@ -1,6 +1,37 @@
+# Dependencias y compilación local
 node_modules/
+dist/
 .cache/
 .taste-skill/
 .impeccable/review/
-dist/
+
+# Paquetes de entrega y archivos comprimidos
+*.zip
+*.zip.[0-9]*
+*.7z
+*.rar
+*.tar
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.zst
+
+# Configuración local de Cloudflare y variables de entorno
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+
+# Registros, copias de respaldo y temporales
 *.log
+*.bak
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

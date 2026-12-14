@@ -1,144 +1,221 @@
 import {chromium} from 'playwright-core'
 import {pathToFileURL} from 'node:url'
-import {mkdir} from 'node:fs/promises'
 import {strict as assert} from 'node:assert'
-import sharp from 'sharp'
-import {pages} from '../src/vistas.mjs'
-import data from '../datos/cala.json' with {type:'json'}
+import {mkdir,readFile} from 'node:fs/promises'
+import {createServer} from 'node:http'
+import {resolve,sep,extname} from 'node:path'
+import {carta,negocio,categorias,experiencias} from '../src/comun.mjs'
+import {consulta,filtrar,precio} from '../src/modelo.mjs'
 
-const shots = '.impeccable/review'
-const url = name => pathToFileURL('dist/' + name + '.html').href
-const errors = []
-const sizes = [[1366,768],[390,844],[768,1024],[360,800],[1920,1080],[320,640],[1024,768],[820,1180],[1440,900],[710,760],[430,932]]
+const root=resolve(process.env.CALA_TEST_ROOT||'dist')
+const shots='.impeccable/review/cala/'
 await mkdir(shots,{recursive:true})
-assert.equal(data.categorias.length,11)
-assert.equal(data.categorias.flatMap(c => c.servicios).length,57)
-const browser = await chromium.launch({channel:process.env.BROWSER || 'chrome', headless:true})
-try {
-  const p = await browser.newPage({reducedMotion:'reduce'})
-  p.setDefaultTimeout(3500)
-  p.on('pageerror', e => errors.push(e.message))
-  p.on('console', msg => {if(msg.type()==='error') errors.push(msg.text())})
-  p.on('requestfailed', req => {if(req.failure()?.errorText!=='net::ERR_ABORTED')errors.push(req.url())})
-  await p.context().route(/^https?:/,route=>route.abort())
-  async function capture(file, width) {
-    await p.evaluate(async () => {
-      await document.fonts.ready
-      await Promise.all(Array.from(document.images, img => img.decode()))
-    })
-    const name = shots + '/' + file + '-' + width
-    const png = await p.screenshot({path:name+'.png',fullPage:true})
-    await sharp(png).resize({width:Math.min(width,940)}).jpeg({quality:89}).toFile(name+'.jpg')
-  }
-  for (const [file] of pages) {
-    for (const [width,height] of sizes) {
-      await p.setViewportSize({width,height})
-      await p.goto(url(file))
-      await capture(file,width)
-      const issues = await p.evaluate(() => {
-        const notes = []
-        if ([...document.fonts].some(font => font.status==='error')) notes.push('font')
-        if (document.getAnimations().length > 0) notes.push('reduced-motion')
-        if(document.documentElement.scrollWidth > innerWidth) notes.push('overflow')
-        if(document.documentElement.scrollHeight > innerHeight+1) notes.push('height ' + document.documentElement.scrollHeight)
-        const controls = []
-        for (const el of document.querySelectorAll('a,button,h1,small')) {
-          if (!el.getClientRects().length || el.classList.contains('skip-link')) continue
-          const {left,right,top,bottom,height} = el.getBoundingClientRect()
-          if (el.matches('button,a,small')) {
-            for (const box of controls) {
-              if (Math.min(right,box.right)-Math.max(left,box.left)>1 &&
-                  Math.min(bottom,box.bottom)-Math.max(top,box.top)>1) {
-                notes.push('superposición entre ' + box.label + ' y ' + el.innerText)
-              }
-            }
-            controls.push({left,right,top,bottom,label:el.innerText})
-          }
-          if(left < -1 || right > innerWidth + 1 || (el.matches('button,a') && height < 43.99) ||
-             (el.matches('.btn') && bottom > innerHeight)) notes.push(el.textContent.trim() + ' ' + [left,right,bottom,height].map(Math.round))
-        }
-        return notes
-      })
-      if (issues.length) console.log(file,width,issues)
-      for (const note of issues) if (!note.startsWith('height ')) errors.push(file+' '+width+' '+note)
-      if (file !== 'index') {
-        const hrefs = await p.locator('a[target=_blank]').evaluateAll(els => els.map(a=>a.href))
-        const n = data.negocio
-        for(const url of [n.instagram,n.mapa,n.agendapro,n.whatsapp+'?text='+encodeURIComponent(n.mensaje)]) assert(hrefs.includes(url),url)
-      }
-    }
-    console.log(file,'✓')
-  }
-
-  for(const [width,height] of [sizes[0],sizes[1],sizes[3]]) {
-    await p.setViewportSize({width,height})
-    await p.goto(url('index'))
-    for (const [file] of pages.slice(1)) {
-      await p.locator('.cover-'+file).click()
-      await p.waitForURL(url(file))
-      await p.keyboard.press('Tab')
-      assert(await p.locator('.skip-link').evaluate(el=>el===document.activeElement))
-      const buttons = p.locator('main .options button')
-      const positions = () => p.locator('.universes button').evaluateAll(nodes=>nodes.map(node => {
-        const {x,y,width,height} = node.getBoundingClientRect()
-        return [x,y,width,height]
-      }))
-      const baseline = await positions()
-      for (const button of await buttons.all()) {
-        await button.click()
-        const key = await button.getAttribute('data-key')
-        const info = data.experiencias.find(c=>c.foto===key)
-        assert.equal(await button.getAttribute('aria-pressed'),'true')
-        await p.locator('main .swap:first-child img[data-subject="'+key+'"]').first().waitFor()
-        const content = await p.locator('.portrait-detail,.selection').textContent()
-        for(const id of info.seleccion) assert(content.includes(data.categorias.flatMap(c=>c.servicios).find(s=>s.id===id).nombre))
-        if(width<=390 || ['manos','cuerpo'].includes(key)) await capture(file+'-'+key,width)
-        if (file==='belleza') assert.deepEqual(await positions(),baseline, 'posición de controles '+key+' '+width)
-      }
-      if(await buttons.count()) {
-        await p.keyboard.press('ArrowRight')
-        assert.equal(await buttons.first().getAttribute('aria-pressed'),'true')
-      }
-      const opener = file==='esencia' ? '.discover' : '.services'
-      await p.locator(opener).click()
-      await p.locator('dialog[open]').waitFor()
-      for(const row of await p.locator('dialog [data-key]').all()) {
-        await row.click()
-        const key = await row.getAttribute('data-key')
-        await p.locator('dialog img[data-subject="'+key+'"]').waitFor()
-        assert(await row.locator('.examples').isVisible())
-      }
-      await capture('servicios',width)
-      await p.keyboard.press('Escape')
-      assert(await p.locator(opener).evaluate(el=>el===document.activeElement))
-      await p.locator('.services').click()
-      await p.locator('[data-close]').click()
-      await p.locator('.return').click()
-      await p.waitForURL(url('index'))
+assert.equal(carta.length,57)
+assert.equal(categorias.length,11)
+assert.equal(carta.filter(s=>s.duracionMin==null).length,7)
+assert.deepEqual(filtrar(carta,{q:'nutricion'}).map(s=>s.precioARS),[28000,30000])
+const server=createServer(async (req,res)=>{
+  const path=new URL(req.url,'http://localhost').pathname
+  const file=resolve(root,'.'+path+(path.endsWith('/')?'index.html':''))
+  if(!file.startsWith(root+sep)){res.writeHead(403).end(); return}
+  try {
+    const body=await readFile(file)
+    const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.svg':'image/svg+xml'}
+    res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream'}).end(body)
+  }catch{res.writeHead(404).end()}
+})
+await new Promise(done=>server.listen(0,'127.0.0.1',done))
+const base='http://127.0.0.1:'+server.address().port+'/'
+const browser=await chromium.launch({channel:process.env.BROWSER||'chrome'})
+const errors=[]
+function watch(p){
+  p.setDefaultTimeout(4500)
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.url())})
+  p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+  return p.route('**/*',r=>/^(file:|data:|http:\/\/127\.0\.0\.1:)/.test(r.request().url())?r.continue():r.abort())
+}
+try{
+ for(const width of [1366,390]){
+  const mobile=width<600
+  const p=await browser.newPage({viewport:{width,height:mobile?844:768},hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'})
+  await watch(p)
+  const home=mobile?base:pathToFileURL(root+'/index.html').href
+  const catalog=new URL(mobile?'servicios/':'servicios/index.html',home).href
+  const click=async selector=>mobile?p.tap(selector):p.click(selector)
+  const checkPortrait=async (scope,key)=>{
+    const img=p.locator(scope+' [data-subject="'+key+'"]')
+    await img.waitFor()
+    await img.evaluate(im=>im.decode())
+    if(!['cala','cristal','pliegue'].includes(key)){
+      assert(await img.evaluate(im=>getComputedStyle(im).filter.includes('grayscale(1)')),scope+' '+key)
     }
   }
-  await p.emulateMedia({reducedMotion:'no-preference'})
-  await p.setViewportSize({width:1366,height:768})
-  for(const [file] of pages) {
-    await p.goto(url(file))
-    await p.waitForTimeout(260)
-    const count = await p.evaluate(()=>document.getAnimations().length)
-    assert(count > 0, file+' entrance')
-    await p.waitForTimeout(2000)
-    await capture(file+'-motion',1366)
-    if (file==='esencia') {
-      await p.locator('.discover').hover()
-      await p.waitForTimeout(900)
-      await capture('petalo',1366)
-    }
-    if (await p.locator('.options').count()) {
-      for(const b of await p.locator('.options button').all()) await b.click()
-      await p.waitForTimeout(950)
-      assert.equal(await p.locator('main .swap:first-child img').count(),1)
-    }
+  const capture=async name=>p.screenshot({path:shots+name+'-'+width+'.png'})
+  await p.goto(home)
+  await p.evaluate(()=>document.fonts.ready)
+  assert.equal(await p.locator('main > section').count(),9)
+  assert.equal(await p.locator('#galeria, a[href="#galeria"], .lightbox, img[src*="/galeria/"]').count(),0)
+  assert.equal(await p.locator('#tratamientos + #turnos').count(),1)
+  for(const link of await p.locator('a[href^="#"]').all()){
+    const target=await link.getAttribute('href')
+    assert.equal(await p.locator(target).count(),1,target)
   }
-  assert.deepEqual([...new Set(errors)],[])
-  console.log('OK · pantallas, enlaces, categorías, diálogos, teclado, movimiento y consola')
-} finally {
-  await browser.close()
+  assert.equal(await p.locator('text=Propuestas').count(),0)
+  assert.equal(await p.evaluate(()=>document.getAnimations().length),0)
+  await p.keyboard.press('Tab')
+  assert(await p.locator('.skip-link').evaluate(el=>document.activeElement===el))
+  await p.keyboard.press('Enter')
+  assert(await p.locator('main').evaluate(el=>document.activeElement===el))
+  for(const href of [negocio.instagram,negocio.agendapro,negocio.mapa,consulta(negocio)]){
+    assert(await p.locator('a').evaluateAll((as,href)=>as.some(a=>a.href===href),href),href)
+  }
+  await click('.mast [data-open=menu]')
+  await capture('menu')
+  await p.keyboard.press('Escape')
+  await p.locator('#menu').waitFor({state:'hidden'})
+  await click('.mast .services')
+  await p.locator('#servicios[open]').waitFor()
+  await checkPortrait('#servicios','rostro')
+  await capture('servicios')
+  assert.equal(await p.locator('#servicios [data-image]').count(),8)
+  await click('#servicios [data-close]')
+  await click('.discover')
+  await p.waitForURL(home+'#experiencias')
+  for(const [i,e] of experiencias.entries()){
+    await click('[data-choice="'+i+'"]')
+    assert.equal(await p.textContent('.selection h3'),e.titulo)
+    await checkPortrait('.showcase-art',e.foto)
+    const href=await p.locator('.explore').getAttribute('href')
+    assert(href.includes(e.categorias.length===1?e.categorias[0]:e.foto))
+  }
+  await p.keyboard.press('ArrowRight')
+  await click('[data-choice="2"]')
+  await click('.explore')
+  await p.waitForURL('**/*#categoria=belleza-de-manos-y-pies')
+  assert.equal(await p.locator('.row').count(),7)
+  await p.goBack()
+  await p.waitForSelector('.petal')
+  await click('.petal [data-step="1"]')
+  assert.equal(await p.textContent('.flower-choice p'),'Cabello')
+  await click('.petal [data-step="-1"]')
+  const flower=p.locator('.petal')
+  await flower.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
+  assert.equal(await p.textContent('.flower-choice p'),'Mirada')
+  if(mobile){
+    const cdp=await p.context().newCDPSession(p)
+    await p.waitForFunction(()=>document.elementFromPoint(295,400)?.closest('.petal') != null)
+    await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+    for(const [type,x] of [['touchStart',295],['touchMove',130],['touchEnd',0]]){
+      await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:400}]:[]})
+    }
+    await p.waitForFunction(()=>document.querySelector('.flower-choice p').textContent==='Cabello')
+  }else await p.keyboard.press('ArrowRight')
+  assert.equal(await p.textContent('.flower-choice p'),'Cabello')
+  await p.locator('.petal [data-step="1"]').focus()
+  await p.keyboard.press('ArrowLeft')
+  assert.equal(await p.textContent('.flower-choice p'),'Mirada')
+  await click('.door')
+  await p.waitForURL(catalog)
+  const search=p.locator('input[type=search]')
+  const rows=p.locator('.row')
+  assert.equal(await rows.count(),57)
+  for(const c of categorias){
+    if(mobile)await p.selectOption('[name=categoria]',c.slug)
+    else await click('[data-cat="'+c.slug+'"]')
+    assert.equal(await rows.count(),c.servicios.length,c.nombre)
+    await search.fill('zzzzz')
+    assert(await p.isVisible('#empty'))
+    await click('#erase')
+    assert.equal(await rows.count(),c.servicios.length)
+  }
+  await click('.state .reset')
+  for(const q of ['Peeling','Láser','laser','ESMALTADO','Masaje','Cejas','Color','Exilis','Nutricion','Nutrición']){
+    await search.fill(q)
+    const n=await rows.count()
+    assert(n>0&&n===filtrar(carta,{q}).length,q)
+    if(q==='Nutricion')assert.deepEqual(await p.locator('.price').allTextContents(),['$28.000','$30.000'])
+  }
+  await click('#erase')
+  await click('#filter-button')
+  await p.selectOption('[name=tiempo]','60')
+  await p.selectOption('[name=importe]','20000')
+  await p.selectOption('[name=orden]','mayor')
+  const expected=carta.filter(s=>s.duracionMin!=null&&s.duracionMin<=60&&s.precioARS<=20000)
+    .sort((a,b)=>b.precioARS-a.precioARS)
+  assert.deepEqual(await p.locator('.price').allTextContents(),expected.map(precio))
+  await capture('filtros')
+  await p.reload()
+  assert.equal(await rows.count(),expected.length)
+  await click('.state .reset')
+  for(const id of ['11-2','1-7','7-1','2-2','3-2','5-5','8-6','8-7','10-2']){
+    const s=carta.find(s=>s.id===id)
+    const selector='[data-slug="'+s.slug+'"]'
+    await search.fill(s.nombre)
+    await click(selector)
+    await p.waitForSelector('dialog[open]')
+    await checkPortrait('.detail-photo',s.foto)
+    const url=new URL(await p.getAttribute('#ask','href'))
+    assert.equal(url.origin+url.pathname,negocio.whatsapp)
+    assert.equal(url.searchParams.get('text'),negocio.consulta.replace('{nombre}',s.nombre))
+    assert.equal(await p.getAttribute('.detail .btn','href'),negocio.agendapro)
+    assert.equal(await p.textContent('#amount'),precio(s))
+    if(s.duracionMin===null)assert.equal(await p.textContent('#duration'),'A consultar')
+    if(id==='1-7'){
+      await p.goBack()
+      await p.waitForSelector('dialog',{state:'hidden'})
+      assert.equal(await search.inputValue(),s.nombre)
+      await p.goForward()
+      await p.waitForSelector('dialog[open]')
+      await p.reload()
+      assert.equal(await p.textContent('#detail-title'),s.nombre)
+    }
+    if(id==='3-2')await click('[data-close]')
+    else await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog',{state:'hidden'})
+    assert.equal(await search.inputValue(),s.nombre)
+    if(id==='11-2')assert(await p.locator(selector).evaluate(el=>el===document.activeElement))
+  }
+  await p.goto(catalog+'#tratamiento=peeling-11-5')
+  await p.waitForSelector('dialog[open]')
+  assert.equal(await p.textContent('#detail-title'),'Peeling')
+  await click('[data-close]')
+  await p.waitForSelector('dialog',{state:'hidden'})
+  await p.goto(catalog+'#universo=laser')
+  await p.waitForFunction(()=>document.querySelectorAll('.row').length===15)
+  if(mobile){
+    assert.equal(await p.inputValue('select[name=categoria]'),'universo')
+    await p.selectOption('select[name=categoria]','')
+    assert.equal(await rows.count(),57)
+  }
+  await click('.top .return')
+  await p.waitForSelector('.bloom')
+  console.log('OK',width,home)
+  await p.close()
+ }
+ const p=await browser.newPage({viewport:{width:1366,height:768}})
+ await watch(p)
+ await p.goto(base)
+ await p.waitForTimeout(250)
+ assert(await p.evaluate(()=>document.getAnimations().length>0))
+ await p.waitForTimeout(2000)
+ await p.screenshot({path:shots+'hero-live.png'})
+ for(const name of ['cala','flor','detalles','tratamientos']){
+   await p.evaluate(id=>{const el=document.getElementById(id);scrollTo({top:el.offsetTop-(id==='detalles'?-innerHeight:60),behavior:'instant'})},name)
+   await p.waitForTimeout(850)
+   await p.screenshot({path:shots+name+'-live.png'})
+ }
+ await p.click('.door')
+ await p.waitForURL(base+'servicios/')
+ await p.goBack()
+ await p.waitForSelector('.door:not(.opening)')
+ await p.emulateMedia({reducedMotion:'reduce'})
+ await p.locator('.macro.is-live').waitFor({state:'detached'})
+ assert.equal(await p.locator('.macro.is-live').count(),0)
+ assert.deepEqual([...new Set(errors)],[])
+ console.log('OK · consola, teclado, táctil, historial, carga, interacciones, búsquedas, datos, filtros y enlaces')
+}finally{
+ await browser.close()
+ server.close()
 }

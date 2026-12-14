@@ -1,138 +1,118 @@
 import './vendor/motion.js'
 import * as motion from './vendor/lib.js'
-import develop from './vendor/picture-develops/moment.js'
+import highlight from './vendor/word-highlight/moment.js'
+import chapters from './vendor/photo-chapters/moment.js'
+import {find,all,reduced,data,keys,swipe,setPressed,swap,ease} from './interaccion.js'
 import './estilos.css'
 
-const body = document.body
-const all = selector => [...document.querySelectorAll(selector)]
-const find = selector => document.querySelector(selector)
-const menu = find('dialog')
-const experiences = JSON.parse(find('#experiences').textContent)
-const experience = key => experiences.find(x => x.foto === key)
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-const ease = 'cubic-bezier(.22, 1, .36, 1)'
+const landing = location.protocol!=='file:'
+function path(url){return landing?url.replace('servicios/index.html','servicios/'):url}
+for(const a of all('a[href^="servicios/index.html"]'))a.setAttribute('href',path(a.getAttribute('href')))
+const ribbon=find('.ribbon')
+const bloom=find('.bloom')
+const hero=find('.hero')
+let visible=true
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  ribbon.hidden=visible
+}).observe(hero)
+for(const btn of all('[data-open]')){
+  const panel=find('#'+btn.dataset.open)
+  btn.addEventListener('click',()=>{
+    btn.setAttribute('aria-expanded','true')
+    panel.showModal()
+    find('.panel-content',panel).scrollTop=0
+  })
+  panel.addEventListener('close',()=>btn.setAttribute('aria-expanded','false'))
+}
+for(const modal of all('dialog')){
+  modal.addEventListener('click',e=>{
+    if(e.target===modal || e.target.closest('a,[data-close]'))modal.close()
+  })
+}
+for(const a of all('[data-image]')){
+  const reveal=()=>{
+    const exp=data.find(e=>e.foto===a.dataset.image)
+    swap(find('#servicios .panel-art'),exp.foto,exp.alt)
+  }
+  a.addEventListener('pointerenter',reveal)
+  a.addEventListener('focus',reveal)
+}
 
-const developed = all('[data-moment]').map(el => develop(el, {look:'film', duration:1200}, motion))
-reduce.addEventListener('change', () => {
-  if (!reduce.matches) return
-  developed.forEach(handle => handle.destroy?.())
-  document.getAnimations().forEach(animation => animation.finish())
-})
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.body.addEventListener('pointermove',e=>{
+    if(!visible||reduced.matches||find('dialog[open]'))return
+    bloom.style.translate=(e.clientX/innerWidth-.5)*16+'px '+(e.clientY/innerHeight-.5)*10+'px'
+  },{passive:true})
+  document.body.addEventListener('pointerleave',()=>{bloom.style.translate='none'})
+}
 
-// La imagen anterior sigue visible hasta que el nuevo archivo está decodificado.
-// Una selección rápida deja sin efecto las cargas que ya no corresponden.
-function changeImage(host, key, size, widescreen = false) {
-  const image = new Image()
-  const source = 'assets/fotos/' + (widescreen ? 'portada-1672' : key + '-' + size) + '.webp'
-  host.dataset.pending = source
-  if (host.lastElementChild?.getAttribute('src') === source) return
-  image.alt = experience(key).alt
-  image.width = widescreen ? 1672 : 1024
-  image.height = widescreen ? 941 : 1536
-  image.src = source
-  image.dataset.subject = key
-  image.dataset.source = 'stand-in'
-  image.decode().then(() => {
-    if (host.dataset.pending !== source) return
-    const previous = [...host.children]
-    host.append(image)
-    if (reduce.matches || !previous.length) {
-      previous.forEach(el => el.remove())
-      return
+const choices=all('[data-choice]')
+keys(find('.universes'),'button')
+choices.forEach((button,i)=>button.addEventListener('click',()=>{
+  const exp=data[i]
+  setPressed(choices,button)
+  swap(find('.showcase-art'),exp.foto,exp.alt)
+  const details=find('.selection')
+  find('h3',details).textContent=exp.titulo
+  find('p',details).textContent=exp.descripcion
+  find('.samples').replaceChildren(...exp.ejemplos.map(s=>{
+    const a=document.createElement('a')
+    a.href=path(s.url)
+    a.textContent=s.nombre
+    return a
+  }))
+  find('.explore').href=path(exp.url)
+  if(!reduced.matches)details.animate([{opacity:.45,translate:'0 8px'},{opacity:1,translate:'0 0'}],{duration:430,easing:ease})
+}))
+
+function pager(scope,move){
+  all('[data-step]',scope).forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.step))))
+  scope.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault()
+      move(e.key==='ArrowRight'?1:-1)
     }
-    const full = host.classList.contains('portrait')
-    const entry = full
-      ? {opacity:0, scale:1.06}
-      : {clipPath:'inset(100% 0 0)', scale:1.04}
-    const anim = image.animate([entry,{opacity:1, clipPath:'inset(0)',scale:1}], {
-      duration:full ? 800 : 660, easing:ease
-    })
-    anim.finished.then(() => previous.forEach(el => el.remove()), () => {})
-  }).catch(() => {
-    if (host.dataset.pending === source) host.dataset.pending = ''
   })
+  swipe(scope,move)
 }
+const two=n=>String(n).padStart(2,'0')
+const petals=[data[1],data[3],data[2],data[5],data[0],data[6],data[4],data[7]]
+let current=0
+const flower=find('.petal')
+pager(flower,step=>{
+  current=(current+step+petals.length)%petals.length
+  const exp=petals[current]
+  find('.counter',flower).textContent=two(current+1)+' / '+two(petals.length)
+  find('.flower-choice p').textContent=exp.titulo
+  find('.flower-choice a').href=path(exp.url)
+  swap(find('.petal-window'),exp.foto,exp.alt)
+  flower.classList.add('touched')
+})
+motion.scrub(flower,(_,rect)=>{
+  const amount=motion.clamp(1-rect.top/innerHeight)
+  flower.style.setProperty('--open',amount.toFixed(3))
+},{mode:'view'})
 
-function select(group, key) {
-  for (const option of group.querySelectorAll('[data-key]')) {
-    option.setAttribute('aria-pressed', String(option.dataset.key === key))
+const door=find('.door')
+door.addEventListener('click',event=>{
+  if(reduced.matches||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  if(!door.animate)return
+  const visit=()=>location.assign(door.href)
+  const timer=setTimeout(visit,650)
+  event.preventDefault()
+  door.classList.add('opening')
+  door.animate([{scale:1},{scale:1.045}],{duration:520,easing:ease}).finished.then(()=>{
+    clearTimeout(timer)
+    visit()
+  },()=>{})
+})
+window.addEventListener('pageshow',()=>door.classList.remove('opening'))
+reduced.addEventListener('change',()=>{
+  if(reduced.matches){
+    bloom.style.translate='none'
+    document.getAnimations().forEach(a=>{if(a.playState==='running')a.finish()})
   }
-}
-
-function animateText(el) {
-  if (!reduce.matches) {
-    el.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}], {duration:470,easing:ease})
-  }
-}
-
-function updateHero(key) {
-  if (key === body.dataset.current) return
-  const {nombre, items} = experience(key)
-  body.dataset.current = key
-  select(find('.options'), key)
-  if (find('.portrait')) {
-    changeImage(find('.portrait'), key, 1024, key === 'rostro')
-    const line = find('.portrait-detail p')
-    line.textContent = items.join(' · ')
-    animateText(line)
-  } else {
-    const detail = {rostro:'mirada', mirada:'rostro', manos:'cabello', cabello:'manos',
-      laser:'cuerpo', cuerpo:'masajes', masajes:'rostro'}
-    changeImage(find('.main-photo'), key, 1024)
-    changeImage(find('.inset-photo'), detail[key], 640)
-    find('.selection h2').textContent = nombre
-    find('.selection ul').replaceChildren(...items.map(name => {
-      const li = document.createElement('li')
-      li.textContent = name
-      return li
-    }))
-    animateText(find('.selection'))
-  }
-}
-
-function showService(key) {
-  select(menu,key)
-  changeImage(find('.dialog-visual'), key, 1024)
-}
-
-for (const button of all('[data-open]')) {
-  button.addEventListener('click', () => {
-    showService(body.dataset.current)
-    menu.showModal()
-    find('.dialog-body').scrollTop = 0
-  })
-}
-find('[data-close]').addEventListener('click', () => menu.close())
-menu.addEventListener('click', e => { if (e.target === menu) menu.close() })
-
-for (const group of all('.options,.dialog-list')) {
-  const choices = [...group.querySelectorAll('[data-key]')]
-  for (const button of choices) {
-    button.addEventListener('click', () => {
-      const key = button.dataset.key
-      if (menu.contains(button)) showService(key)
-      else updateHero(key)
-    })
-  }
-  group.addEventListener('keydown', event => {
-    const offset = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[event.key]
-    if (!offset && !['Home','End'].includes(event.key)) return
-    event.preventDefault()
-    const i = choices.indexOf(event.target)
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? choices.length - 1
-      : (i + offset + choices.length) % choices.length
-    choices[next].focus()
-    choices[next].click()
-  })
-}
-
-const bloom = find('.bloom')
-if (bloom && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  body.addEventListener('pointermove', e => {
-    if (reduce.matches || menu.open) return
-    const x = (e.clientX/innerWidth - .5) * 16
-    const y = (e.clientY/innerHeight - .5) * 10
-    bloom.style.translate = x + 'px ' + y + 'px'
-  }, {passive:true})
-  body.addEventListener('pointerleave', () => {bloom.style.translate = 'none'})
-}
+})
+highlight(find('.intro'),{from:.93,to:.58},motion)
+chapters(find('.macro'),{zoom:1.05},motion)
