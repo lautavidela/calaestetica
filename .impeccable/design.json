@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T14:43:53.043Z",
+  "title": "Sistema visual de CALA Beauty & Spa",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Tinta",
+        "tonalRamp": [
+          "oklch(15% 0.003 61)",
+          "oklch(26% 0.0067 61)",
+          "oklch(38% 0.0093 61)",
+          "oklch(49% 0.0109 61)",
+          "oklch(61% 0.0109 61)",
+          "oklch(72% 0.0096 61)",
+          "oklch(84% 0.006 61)",
+          "oklch(95% 0.002 61)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Marfil",
+        "tonalRamp": [
+          "oklch(15% 0.0019 89)",
+          "oklch(26% 0.0043 89)",
+          "oklch(38% 0.006 89)",
+          "oklch(49% 0.007 89)",
+          "oklch(61% 0.007 89)",
+          "oklch(72% 0.0061 89)",
+          "oklch(84% 0.0038 89)",
+          "oklch(95% 0.0013 89)"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "cacao": {
+        "role": "neutral",
+        "displayName": "Cacao",
+        "tonalRamp": [
+          "oklch(15% 0.0094 47)",
+          "oklch(26% 0.0208 47)",
+          "oklch(38% 0.0289 47)",
+          "oklch(49% 0.0336 47)",
+          "oklch(61% 0.0336 47)",
+          "oklch(72% 0.0296 47)",
+          "oklch(84% 0.0185 47)",
+          "oklch(95% 0.0061 47)"
+        ]
+      },
+      "crema": {
+        "role": "neutral",
+        "displayName": "Crema",
+        "tonalRamp": [
+          "oklch(15% 0.003 77)",
+          "oklch(26% 0.0066 77)",
+          "oklch(38% 0.0092 77)",
+          "oklch(49% 0.0107 77)",
+          "oklch(61% 0.0107 77)",
+          "oklch(72% 0.0094 77)",
+          "oklch(84% 0.0059 77)",
+          "oklch(95% 0.0019 77)"
+        ]
+      },
+      "negro": {
+        "role": "neutral",
+        "displayName": "Negro",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "petalo": {
+        "role": "neutral",
+        "displayName": "Pétalo",
+        "tonalRamp": [
+          "oklch(15% 0.0029 82)",
+          "oklch(26% 0.0063 82)",
+          "oklch(38% 0.0088 82)",
+          "oklch(49% 0.0102 82)",
+          "oklch(61% 0.0102 82)",
+          "oklch(72% 0.009 82)",
+          "oklch(84% 0.0056 82)",
+          "oklch(95% 0.0018 82)"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "tonalRamp": [
+          "oklch(15% 0.003 77)",
+          "oklch(26% 0.0067 77)",
+          "oklch(38% 0.0092 77)",
+          "oklch(49% 0.0108 77)",
+          "oklch(61% 0.0108 77)",
+          "oklch(72% 0.0095 77)",
+          "oklch(84% 0.0059 77)",
+          "oklch(95% 0.0019 77)"
+        ]
+      },
+      "rubor": {
+        "role": "neutral",
+        "displayName": "Rubor",
+        "tonalRamp": [
+          "oklch(15% 0.0041 44)",
+          "oklch(26% 0.0091 44)",
+          "oklch(38% 0.0127 44)",
+          "oklch(49% 0.0147 44)",
+          "oklch(61% 0.0147 44)",
+          "oklch(72% 0.013 44)",
+          "oklch(84% 0.0081 44)",
+          "oklch(95% 0.0027 44)"
+        ]
+      },
+      "arena": {
+        "role": "neutral",
+        "displayName": "Arena",
+        "tonalRamp": [
+          "oklch(15% 0.0043 77)",
+          "oklch(26% 0.0096 77)",
+          "oklch(38% 0.0133 77)",
+          "oklch(49% 0.0154 77)",
+          "oklch(61% 0.0154 77)",
+          "oklch(72% 0.0136 77)",
+          "oklch(84% 0.0085 77)",
+          "oklch(95% 0.0028 77)"
+        ]
+      },
+      "cafe": {
+        "role": "primary",
+        "displayName": "Café",
+        "tonalRamp": [
+          "oklch(15% 0.005 48)",
+          "oklch(26% 0.0112 48)",
+          "oklch(38% 0.0155 48)",
+          "oklch(49% 0.018 48)",
+          "oklch(61% 0.018 48)",
+          "oklch(72% 0.0158 48)",
+          "oklch(84% 0.0099 48)",
+          "oklch(95% 0.0032 48)"
+        ]
+      },
+      "terracota": {
+        "role": "secondary",
+        "displayName": "Terracota",
+        "tonalRamp": [
+          "oklch(15% 0.0145 46)",
+          "oklch(26% 0.0321 46)",
+          "oklch(38% 0.0445 46)",
+          "oklch(49% 0.0517 46)",
+          "oklch(61% 0.0517 46)",
+          "oklch(72% 0.0455 46)",
+          "oklch(84% 0.0285 46)",
+          "oklch(95% 0.0093 46)"
+        ]
+      },
+      "cobre": {
+        "role": "secondary",
+        "displayName": "Cobre",
+        "tonalRamp": [
+          "oklch(15% 0.0161 49)",
+          "oklch(26% 0.0355 49)",
+          "oklch(38% 0.0493 49)",
+          "oklch(49% 0.0573 49)",
+          "oklch(61% 0.0573 49)",
+          "oklch(72% 0.0505 49)",
+          "oklch(84% 0.0315 49)",
+          "oklch(95% 0.0103 49)"
+        ]
+      },
+      "p-ink": {
+        "role": "neutral",
+        "displayName": "Carbón",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "p-accent": {
+        "role": "primary",
+        "displayName": "Nogal",
+        "tonalRamp": [
+          "oklch(15% 0.0056 48)",
+          "oklch(26% 0.0125 48)",
+          "oklch(38% 0.0173 48)",
+          "oklch(49% 0.0202 48)",
+          "oklch(61% 0.0202 48)",
+          "oklch(72% 0.0178 48)",
+          "oklch(84% 0.0111 48)",
+          "oklch(95% 0.0036 48)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-belleza": {
+        "displayName": "Belleza",
+        "purpose": "Titular sobre el retrato."
+      },
+      "display-esencia": {
+        "displayName": "Esencia",
+        "purpose": "Palabras principales a cada lado de la flor."
+      },
+      "display-momento": {
+        "displayName": "Momento",
+        "purpose": "Titular con remate en cursiva."
+      },
+      "headline": {
+        "displayName": "Propuestas",
+        "purpose": "Títulos del selector."
+      },
+      "title": {
+        "displayName": "Experiencia",
+        "purpose": "Selección en Momento."
+      },
+      "title-servicios": {
+        "displayName": "Servicios",
+        "purpose": "Encabezado del diálogo."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Base de los textos y controles."
+      },
+      "nav": {
+        "displayName": "Navegación",
+        "purpose": "Accesos a Propuestas y Servicios."
+      },
+      "label": {
+        "displayName": "Acción",
+        "purpose": "Acceso a cada propuesta."
+      },
+      "reserva": {
+        "displayName": "Reserva",
+        "purpose": "Enlace principal a AgendaPro."
+      },
+      "zona": {
+        "displayName": "Zona",
+        "purpose": "Opciones debajo del retrato."
+      },
+      "experiencia": {
+        "displayName": "Índice",
+        "purpose": "Opciones de Momento."
+      }
+    },
+    "shadows": [
+      {
+        "name": "esencia-vertical",
+        "value": "0 3px 16px #000b",
+        "purpose": "Sombra de texto sobre el tallo en formato vertical."
+      },
+      {
+        "name": "esencia-celular",
+        "value": "0 3px 20px #000",
+        "purpose": "Sombra del título de Esencia hasta 680 px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Curva de las transiciones de CALA."
+      },
+      {
+        "name": "m-in",
+        "value": "150ms",
+        "purpose": "Entrada del color al pasar el puntero."
+      },
+      {
+        "name": "m-out",
+        "value": "120ms",
+        "purpose": "Retorno al color inicial."
+      },
+      {
+        "name": "m-press",
+        "value": "90ms",
+        "purpose": "Respuesta al presionar la reserva."
+      },
+      {
+        "name": "flecha",
+        "value": "350ms",
+        "purpose": "Desplazamiento del ícono de reserva."
+      },
+      {
+        "name": "dialogo",
+        "value": "450ms",
+        "purpose": "Apertura de Servicios."
+      },
+      {
+        "name": "texto",
+        "value": "470ms",
+        "purpose": "Actualización de los ejemplos de tratamientos."
+      },
+      {
+        "name": "encuadre",
+        "value": "660ms",
+        "purpose": "Cambio de foto en Momento y en Servicios."
+      },
+      {
+        "name": "retrato",
+        "value": "800ms",
+        "purpose": "Fundido entre zonas en Belleza."
+      },
+      {
+        "name": "flor",
+        "value": "2s",
+        "purpose": "Revelado de la cala en Esencia."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "indice-compacto",
+        "value": "360px"
+      },
+      {
+        "name": "margen-compacto",
+        "value": "389px"
+      },
+      {
+        "name": "celular",
+        "value": "680px"
+      },
+      {
+        "name": "retrato-y-dialogo",
+        "value": "850px"
+      },
+      {
+        "name": "flor",
+        "value": "900px"
+      },
+      {
+        "name": "dos-columnas",
+        "value": "960px"
+      },
+      {
+        "name": "reserva-compacta",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Reserva en Belleza",
+      "kind": "button",
+      "refersTo": "reserva-belleza",
+      "description": "Crema sobre el retrato.",
+      "html": "<div class=\"ds-reserva-belleza-fondo\"><a class=\"ds-reserva-belleza\" href=\"https://calaestetica.site.agendapro.com/ar/sucursal/463584\" target=\"_blank\" rel=\"noopener noreferrer\">Reservá tu momento<svg aria-hidden=\"true\" focusable=\"false\" width=\"19\" height=\"19\" viewBox=\"0 0 17 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 13 13 4M4 4h9v9\"/></svg></a></div>",
+      "css": ".ds-reserva-belleza-fondo{padding:16px;background:#29170e}.ds-reserva-belleza{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:clamp(52px,6.1svh,64px);padding:14px clamp(20px,2vw,38px);background:#fffaf3;color:#29170e;font:550 clamp(11px,.81vw,14px)/1.3 \"DM Sans\",Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background-color var(--m-out,120ms) var(--ease,cubic-bezier(.22,1,.36,1)),transform var(--m-press,90ms) var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-belleza svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-belleza:focus-visible{outline:2px solid currentColor;outline-offset:4px;outline-color:#fffaf3}.ds-reserva-belleza:hover{background:color-mix(in oklab,#fffaf3 84%,#29170e);transition-duration:var(--m-in,150ms),var(--m-press,90ms)}.ds-reserva-belleza:hover svg{translate:2px -2px}@media(hover:hover) and (pointer:fine){.ds-reserva-belleza:hover{transform:translateY(-1px)}}.ds-reserva-belleza:active{transform:translateY(1px) scale(.985)}@media(max-width:680px){.ds-reserva-belleza{min-height:48px;font-size:11px;padding-inline:18px;gap:15px}}@media(prefers-reduced-motion:reduce){.ds-reserva-belleza,.ds-reserva-belleza svg{transition:none}.ds-reserva-belleza:is(:hover,:active){transform:none}.ds-reserva-belleza:active{background:color-mix(in oklab,#fffaf3 74%,#29170e)}}"
+    },
+    {
+      "name": "Reserva en Esencia",
+      "kind": "button",
+      "refersTo": "reserva-esencia",
+      "description": "Pétalo sobre negro.",
+      "html": "<div class=\"ds-reserva-esencia-fondo\"><a class=\"ds-reserva-esencia\" href=\"https://calaestetica.site.agendapro.com/ar/sucursal/463584\" target=\"_blank\" rel=\"noopener noreferrer\">Reservá tu turno<svg aria-hidden=\"true\" focusable=\"false\" width=\"19\" height=\"19\" viewBox=\"0 0 17 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 13 13 4M4 4h9v9\"/></svg></a></div>",
+      "css": ".ds-reserva-esencia-fondo{padding:16px;background:#000}.ds-reserva-esencia{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:clamp(52px,6.1svh,64px);padding:14px clamp(20px,2vw,38px);background:#faf6ef;color:#000;font:550 clamp(11px,.81vw,14px)/1.3 \"DM Sans\",Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background-color var(--m-out,120ms) var(--ease,cubic-bezier(.22,1,.36,1)),transform var(--m-press,90ms) var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-esencia svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-esencia:focus-visible{outline:2px solid currentColor;outline-offset:4px;outline-color:#faf6ef}.ds-reserva-esencia:hover{background:color-mix(in oklab,#faf6ef 84%,#000);transition-duration:var(--m-in,150ms),var(--m-press,90ms)}.ds-reserva-esencia:hover svg{translate:2px -2px}@media(hover:hover) and (pointer:fine){.ds-reserva-esencia:hover{transform:translateY(-1px)}}.ds-reserva-esencia:active{transform:translateY(1px) scale(.985)}@media(max-width:680px){.ds-reserva-esencia{min-height:48px;font-size:11px;padding-inline:18px;gap:15px}}@media(prefers-reduced-motion:reduce){.ds-reserva-esencia,.ds-reserva-esencia svg{transition:none}.ds-reserva-esencia:is(:hover,:active){transform:none}.ds-reserva-esencia:active{background:color-mix(in oklab,#faf6ef 74%,#000)}}"
+    },
+    {
+      "name": "Reserva en Momento",
+      "kind": "button",
+      "refersTo": "reserva-momento",
+      "description": "Café sobre el fondo inicial de papel.",
+      "html": "<div class=\"ds-reserva-momento-fondo\"><a class=\"ds-reserva-momento\" href=\"https://calaestetica.site.agendapro.com/ar/sucursal/463584\" target=\"_blank\" rel=\"noopener noreferrer\">Reservá tu turno<svg aria-hidden=\"true\" focusable=\"false\" width=\"19\" height=\"19\" viewBox=\"0 0 17 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 13 13 4M4 4h9v9\"/></svg></a></div>",
+      "css": ".ds-reserva-momento-fondo{padding:16px;background:#f7f2eb}.ds-reserva-momento{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:clamp(52px,6.1svh,64px);padding:14px clamp(20px,2vw,38px);background:#2b211c;color:#f7f2eb;font:550 clamp(11px,.81vw,14px)/1.3 \"DM Sans\",Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background-color var(--m-out,120ms) var(--ease,cubic-bezier(.22,1,.36,1)),transform var(--m-press,90ms) var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-momento svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-momento:focus-visible{outline:2px solid currentColor;outline-offset:4px;outline-color:#2b211c}.ds-reserva-momento:hover{background:color-mix(in oklab,#2b211c 84%,#f7f2eb);transition-duration:var(--m-in,150ms),var(--m-press,90ms)}.ds-reserva-momento:hover svg{translate:2px -2px}@media(hover:hover) and (pointer:fine){.ds-reserva-momento:hover{transform:translateY(-1px)}}.ds-reserva-momento:active{transform:translateY(1px) scale(.985)}@media(max-width:1100px){.ds-reserva-momento{padding-inline:14px;gap:12px}}@media(max-width:680px){.ds-reserva-momento{min-height:48px;font-size:11px;}}@media(prefers-reduced-motion:reduce){.ds-reserva-momento,.ds-reserva-momento svg{transition:none}.ds-reserva-momento:is(:hover,:active){transform:none}.ds-reserva-momento:active{background:color-mix(in oklab,#2b211c 74%,#f7f2eb)}}"
+    },
+    {
+      "name": "Reserva en Servicios",
+      "kind": "button",
+      "refersTo": "reserva-servicios",
+      "description": "Nogal sobre el marfil del diálogo.",
+      "html": "<div class=\"ds-reserva-servicios-fondo\"><a class=\"ds-reserva-servicios\" href=\"https://calaestetica.site.agendapro.com/ar/sucursal/463584\" target=\"_blank\" rel=\"noopener noreferrer\">Reservá tu turno<svg aria-hidden=\"true\" focusable=\"false\" width=\"19\" height=\"19\" viewBox=\"0 0 17 17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 13 13 4M4 4h9v9\"/></svg></a></div>",
+      "css": ".ds-reserva-servicios-fondo{padding:16px;background:var(--ivory,#faf8f3)}.ds-reserva-servicios{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:clamp(52px,6.1svh,64px);padding:14px clamp(20px,2vw,38px);background:var(--p-accent,#40342e);color:var(--ivory,#faf8f3);font:550 clamp(11px,.81vw,14px)/1.3 \"DM Sans\",Arial,sans-serif;letter-spacing:.105em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background-color var(--m-out,120ms) var(--ease,cubic-bezier(.22,1,.36,1)),transform var(--m-press,90ms) var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-servicios svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-reserva-servicios:focus-visible{outline:2px solid currentColor;outline-offset:4px;outline-color:var(--p-accent,#40342e)}.ds-reserva-servicios:hover{background:color-mix(in oklab,var(--p-accent,#40342e) 84%,var(--ivory,#faf8f3));transition-duration:var(--m-in,150ms),var(--m-press,90ms)}.ds-reserva-servicios:hover svg{translate:2px -2px}@media(hover:hover) and (pointer:fine){.ds-reserva-servicios:hover{transform:translateY(-1px)}}.ds-reserva-servicios:active{transform:translateY(1px) scale(.985)}@media(max-width:850px){.ds-reserva-servicios{padding-inline:15px;gap:12px}}@media(max-width:680px){.ds-reserva-servicios{min-height:48px;font-size:11px;}}@media(prefers-reduced-motion:reduce){.ds-reserva-servicios,.ds-reserva-servicios svg{transition:none}.ds-reserva-servicios:is(:hover,:active){transform:none}.ds-reserva-servicios:active{background:color-mix(in oklab,var(--p-accent,#40342e) 74%,var(--ivory,#faf8f3))}}"
+    },
+    {
+      "name": "Accesos de cabecera",
+      "kind": "nav",
+      "refersTo": "navegacion",
+      "description": "Volver al selector y abrir Servicios en una portada clara.",
+      "html": "<nav class=\"ds-nav\"><a href=\"index.html\"><svg aria-hidden=\"true\" focusable=\"false\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12H3m7-7-7 7 7 7\"/></svg>Propuestas</a><button type=\"button\" aria-haspopup=\"dialog\">Servicios<svg aria-hidden=\"true\" focusable=\"false\" width=\"20\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16M12 4v16\"/></svg></button></nav>",
+      "css": ".ds-nav{display:flex;justify-content:space-between;padding:12px;background:#f7f2eb;color:#211c18}.ds-nav :is(a,button){display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 0 2px;background:none;color:inherit;border:none;cursor:pointer;text-decoration:none;font:450 clamp(15px,1.12vw,19px) \"DM Sans\",Arial,sans-serif}.ds-nav :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-nav a svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-nav a:hover svg{translate:-4px 0}.ds-nav button svg{transition:rotate .45s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-nav button:hover svg{rotate:90deg}@media(max-width:680px){.ds-nav :is(a,button){gap:4px;font-size:13px}.ds-nav svg{width:17px}}@media(prefers-reduced-motion:reduce){.ds-nav :is(a,button) svg{transition:none}}"
+    },
+    {
+      "name": "Zonas de Belleza",
+      "kind": "custom",
+      "refersTo": "zona-activa",
+      "description": "La opción elegida queda en cursiva y subrayada.",
+      "html": "<div class=\"ds-zonas\" role=\"group\" aria-label=\"Elegí tu experiencia\"><button type=\"button\" aria-pressed=\"true\">Rostro</button><button type=\"button\" aria-pressed=\"false\">Cabello</button></div>",
+      "css": ".ds-zonas{display:flex;gap:clamp(24px,3.1vw,68px);background:#29170e;padding:12px}.ds-zonas button{cursor:pointer;border:none;background:none;padding:0;position:relative;min-height:48px;width:3.15em;font:450 clamp(19px,1.7vw,34px)/1.2 var(--serif,Cormorant,Georgia,serif);color:#fff8eddf}.ds-zonas button:first-child{text-align:left}.ds-zonas [aria-pressed=true]{color:#fff;font-style:italic}.ds-zonas button:after{content:'';position:absolute;bottom:2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-zonas button:is(:hover,[aria-pressed=true]):after{transform:scaleX(1)}.ds-zonas button:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:680px){.ds-zonas button{min-height:44px;font-size:clamp(19px,5.2vw,28px)}}@media(prefers-reduced-motion:reduce){.ds-zonas button:after{transition:none}}"
+    },
+    {
+      "name": "Índice de Momento",
+      "kind": "custom",
+      "refersTo": "experiencia",
+      "description": "La fila activa combina pigmento cobre y peso 600 con flecha o subrayado.",
+      "html": "<div class=\"ds-indice\" role=\"group\" aria-label=\"Elegí tu experiencia\"><button type=\"button\" aria-pressed=\"false\"><span aria-hidden=\"true\">03</span>Manos y pies<svg aria-hidden=\"true\" focusable=\"false\" width=\"35\" height=\"18\" viewBox=\"0 0 35 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 9h32m-7-7 7 7-7 7\"/></svg></button><button type=\"button\" aria-pressed=\"true\"><span aria-hidden=\"true\">04</span>Cabello<svg aria-hidden=\"true\" focusable=\"false\" width=\"35\" height=\"18\" viewBox=\"0 0 35 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 9h32m-7-7 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-indice{display:grid;padding:12px;background:#f7f2eb;color:#211c18}.ds-indice button{display:grid;grid-template-columns:32px 1fr auto;align-items:center;text-align:left;min-height:clamp(44px,5.4svh,72px);font:400 clamp(16px,1.26vw,25px) \"DM Sans\",Arial,sans-serif;padding:0;cursor:pointer;color:inherit;background:none;border:0;border-top:1px solid #34242138}.ds-indice button:last-child{border-bottom:1px solid #34242138}.ds-indice span{font-variant-numeric:tabular-nums;color:#6f5d52;font-size:12px}.ds-indice svg{opacity:0;translate:-8px;transition:opacity .4s,translate .4s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-indice button:is(:hover,[aria-pressed=true]) svg{opacity:1;translate:0}.ds-indice [aria-pressed=true]{color:#704c39;font-weight:600}.ds-indice button:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:1100px){.ds-indice button{grid-template-columns:26px 1fr 24px}.ds-indice svg{width:24px}}@media(max-width:680px){.ds-indice button{font-size:13px;grid-template-columns:22px 1fr;min-height:44px}.ds-indice span{font-size:10px}.ds-indice svg{display:none}.ds-indice [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}}@media(prefers-reduced-motion:reduce){.ds-indice svg{transition:none}}"
+    },
+    {
+      "name": "Categoría de Servicios",
+      "kind": "custom",
+      "refersTo": "servicio",
+      "description": "La categoría seleccionada muestra sus ejemplos debajo del nombre.",
+      "html": "<div class=\"ds-servicios\"><button type=\"button\" aria-pressed=\"true\">Cabello<svg aria-hidden=\"true\" focusable=\"false\" width=\"35\" height=\"18\" viewBox=\"0 0 35 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 9h32m-7-7 7 7-7 7\"/></svg><span>Corte · Color · Alisado</span></button><button type=\"button\" aria-pressed=\"false\">Manos y pies<svg aria-hidden=\"true\" focusable=\"false\" width=\"35\" height=\"18\" viewBox=\"0 0 35 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.45\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M1 9h32m-7-7 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-servicios{padding:12px;background:var(--ivory,#faf8f3);color:var(--p-ink,#111)}.ds-servicios button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;width:100%;min-height:50px;padding:12px 0;background:none;border:0;border-top:1px solid #41353045;font:400 16px \"DM Sans\",Arial,sans-serif;color:inherit;cursor:pointer}.ds-servicios button:last-child{border-bottom:1px solid #41353045}.ds-servicios [aria-pressed=true]{font-weight:600}.ds-servicios svg{width:28px;opacity:0;transition:opacity .3s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-servicios button:is(:hover,[aria-pressed=true]) svg{opacity:1}.ds-servicios button:hover{color:#835334}.ds-servicios button:focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-servicios span{grid-column:1/-1;font:400 15px/1.5 \"DM Sans\",Arial,sans-serif;color:#5d5046;margin:6px 0 4px}.ds-servicios [aria-pressed=false] span{display:none}@media(max-width:680px){.ds-servicios button{padding-block:9px;min-height:46px;font-size:15px}}@media(prefers-reduced-motion:reduce){.ds-servicios svg{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Retratos y pétalos a escala de revista",
+    "overview": "La luz color miel deja ver la textura de la piel, el pelo y los pétalos. Los títulos grandes ocupan los márgenes de la foto o el espacio que queda entre imágenes.\n\nEl logotipo conserva la cala en la L y el descriptor «Beauty & Spa». La navegación en DM Sans y las flechas de trazo fino se mantienen al cambiar de portada.",
+    "keyCharacteristics": [
+      "Títulos con serif y énfasis en cursiva.",
+      "Fotografías rectangulares y divisiones de un píxel.",
+      "Una sola acción con fondo pleno en cada vista."
+    ],
+    "rules": [
+      {
+        "name": "Contraste de la reserva",
+        "body": "Usá un botón claro sobre las fotos oscuras y uno oscuro sobre los fondos claros. El texto toma el color del fondo de la vista.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Conservá el logotipo completo en su versión clara u oscura.",
+      "Mostrá qué opción está activa también con una línea, una flecha o un cambio de peso.",
+      "Revisá el recorte de cada foto con el título, las opciones y la reserva visibles."
+    ],
+    "donts": [
+      "No tapes el rostro ni la flor con el texto de la portada.",
+      "No hagas depender la selección de pasar el puntero.",
+      "No presentes las imágenes conceptuales como resultados de tratamientos."
+    ]
+  }
+}

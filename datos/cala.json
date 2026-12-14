@@ -1,0 +1,546 @@
+{
+  "negocio": {
+    "nombre": "CALA Beauty & Spa",
+    "lugar": "General Alvear, Mendoza",
+    "agendapro": "https://calaestetica.site.agendapro.com/ar/sucursal/463584",
+    "instagram": "https://www.instagram.com/calaestetica_/",
+    "mapa": "https://maps.app.goo.gl/GUa33vVuVWqiYWwy7",
+    "whatsapp": "https://wa.me/5492625457005",
+    "mensaje": "Hola CALA, quiero pedir un turno"
+  },
+  "relevamiento": {
+    "indice": "referencias/agendapro/12_categorias.png",
+    "vigencia": "Precios en pesos argentinos tomados de capturas, sujetos a validación. No publicados.",
+    "promocion": "20% en App sin condiciones ni vigencia confirmadas. No publicar.",
+    "duraciones": "Minutos. null indica un dato pendiente.",
+    "revision": "Confirmar Corte + Botox en contexto de peluquería. No interpretar como inyectable."
+  },
+  "categorias": [
+    {
+      "nombre": "Belleza de manos y pies",
+      "archivo": "referencias/agendapro/01_belleza_manos_y_pies.png",
+      "servicios": [
+        {
+          "id": "1-1",
+          "nombre": "Esmaltado semipermanente",
+          "duracionMin": 90,
+          "precioARS": 17000
+        },
+        {
+          "id": "1-2",
+          "nombre": "Esmaltado semipermanente pies",
+          "duracionMin": 45,
+          "precioARS": 15000
+        },
+        {
+          "id": "1-3",
+          "nombre": "Esmaltado tradicional",
+          "duracionMin": 60,
+          "precioARS": 12000
+        },
+        {
+          "id": "1-4",
+          "nombre": "Kapping Gel",
+          "duracionMin": 90,
+          "precioARS": 19000
+        },
+        {
+          "id": "1-5",
+          "nombre": "Remoción de Cala",
+          "duracionMin": 20,
+          "precioARS": 3000
+        },
+        {
+          "id": "1-6",
+          "nombre": "Remoción de una colega",
+          "duracionMin": 20,
+          "precioARS": 6000
+        },
+        {
+          "id": "1-7",
+          "nombre": "Soft Gel",
+          "duracionMin": 160,
+          "precioARS": 24000
+        }
+      ]
+    },
+    {
+      "nombre": "Body Sculp",
+      "archivo": "referencias/agendapro/02_body_sculp.png",
+      "servicios": [
+        {
+          "id": "2-1",
+          "nombre": "Body Full (zona individual)",
+          "duracionMin": 30,
+          "precioARS": 20000
+        },
+        {
+          "id": "2-2",
+          "nombre": "Body Sculp (3 zonas)",
+          "duracionMin": 60,
+          "precioARS": 30000
+        },
+        {
+          "id": "2-3",
+          "nombre": "Glúteos Up",
+          "duracionMin": 30,
+          "precioARS": 10000
+        }
+      ]
+    },
+    {
+      "nombre": "Cejas y pestañas",
+      "archivo": "referencias/agendapro/03_cejas_y_pestanas.png",
+      "servicios": [
+        {
+          "id": "3-1",
+          "nombre": "Depilación tradicional (bozo)",
+          "duracionMin": null,
+          "precioARS": 10000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        },
+        {
+          "id": "3-2",
+          "nombre": "Diseño y perfilado de cejas",
+          "duracionMin": null,
+          "precioARS": 15000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        },
+        {
+          "id": "3-3",
+          "nombre": "Extensión de pestañas",
+          "duracionMin": null,
+          "precioARS": 30000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        },
+        {
+          "id": "3-4",
+          "nombre": "Laminado de cejas",
+          "duracionMin": null,
+          "precioARS": 20000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        },
+        {
+          "id": "3-5",
+          "nombre": "Lifting de pestañas",
+          "duracionMin": null,
+          "precioARS": 22000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        },
+        {
+          "id": "3-6",
+          "nombre": "Lifting de pestañas + tinte",
+          "duracionMin": null,
+          "precioARS": 25000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        },
+        {
+          "id": "3-7",
+          "nombre": "Retoque de extensiones",
+          "duracionMin": null,
+          "precioARS": 20000,
+          "validar": [
+            "Confirmar duración con AgendaPro."
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Combos Depi Masculinos",
+      "archivo": "referencias/agendapro/04_combos_depi_masculinos.png",
+      "servicios": [
+        {
+          "id": "4-1",
+          "nombre": "Combo 1: pecho + abdomen + espalda",
+          "duracionMin": 20,
+          "precioARS": 19500
+        },
+        {
+          "id": "4-2",
+          "nombre": "Combo 2: piernas completas + axilas o rostro",
+          "duracionMin": 20,
+          "precioARS": 20000
+        },
+        {
+          "id": "4-3",
+          "nombre": "Combo 3: axilas + cavado o rostro + piernas completas",
+          "duracionMin": 30,
+          "precioARS": 22000
+        },
+        {
+          "id": "4-4",
+          "nombre": "Combo 4: pecho + abdomen + brazos completos + axilas",
+          "duracionMin": 40,
+          "precioARS": 25000
+        },
+        {
+          "id": "4-5",
+          "nombre": "Cuerpo completo masculino",
+          "duracionMin": 60,
+          "precioARS": 30000
+        }
+      ]
+    },
+    {
+      "nombre": "Depilación Láser Soprano",
+      "archivo": "referencias/agendapro/05_depilacion_laser_soprano.png",
+      "servicios": [
+        {
+          "id": "5-1",
+          "nombre": "Axilas",
+          "duracionMin": 10,
+          "precioARS": 12000
+        },
+        {
+          "id": "5-2",
+          "nombre": "Cavado completo",
+          "duracionMin": 15,
+          "precioARS": 12000
+        },
+        {
+          "id": "5-3",
+          "nombre": "Combo 1",
+          "duracionMin": 20,
+          "precioARS": 18000,
+          "zonasPorVerificar": "Axilas, rostro, cavado y tiro de cola",
+          "validar": [
+            "Confirmar composición y escritura del combo."
+          ]
+        },
+        {
+          "id": "5-4",
+          "nombre": "Combo 2: piernas completas + axilas",
+          "duracionMin": 20,
+          "precioARS": 19500
+        },
+        {
+          "id": "5-5",
+          "nombre": "Combo 3",
+          "duracionMin": 30,
+          "precioARS": 22000,
+          "zonasPorVerificar": "Axilas, cavado, tiro de cola y piernas completas",
+          "validar": [
+            "Confirmar composición y escritura del combo."
+          ]
+        },
+        {
+          "id": "5-6",
+          "nombre": "Combo 4",
+          "duracionMin": 40,
+          "precioARS": 25000,
+          "zonasPorVerificar": "Rostro, axilas, cavado, tiro de cola y piernas completas",
+          "validar": [
+            "Confirmar composición y escritura del combo."
+          ]
+        },
+        {
+          "id": "5-7",
+          "nombre": "Cuerpo completo",
+          "duracionMin": 40,
+          "precioARS": 27000
+        },
+        {
+          "id": "5-8",
+          "nombre": "Rostro (láser)",
+          "duracionMin": 10,
+          "precioARS": 10000
+        },
+        {
+          "id": "5-9",
+          "nombre": "Zona individual chica",
+          "duracionMin": 10,
+          "precioARS": 10000
+        },
+        {
+          "id": "5-10",
+          "nombre": "Zona individual grande",
+          "duracionMin": 15,
+          "precioARS": 15000
+        }
+      ]
+    },
+    {
+      "nombre": "Exilis 360",
+      "archivo": "referencias/agendapro/06_exilis_360.png",
+      "servicios": [
+        {
+          "id": "6-1",
+          "nombre": "EXILIS 360 (2 zonas)",
+          "duracionMin": 120,
+          "precioARS": 65000
+        },
+        {
+          "id": "6-2",
+          "nombre": "Exilis Facial",
+          "duracionMin": 60,
+          "precioARS": 30000
+        },
+        {
+          "id": "6-3",
+          "nombre": "EXILIS Reducción Abdomen",
+          "duracionMin": 45,
+          "precioARS": 40000
+        }
+      ]
+    },
+    {
+      "nombre": "Láser Picosegundo",
+      "archivo": "referencias/agendapro/07_laser_picosegundo.png",
+      "servicios": [
+        {
+          "id": "7-1",
+          "nombre": "Hollywood Peeling",
+          "duracionMin": 45,
+          "precioARS": 45000
+        },
+        {
+          "id": "7-2",
+          "nombre": "Tratamiento para eliminar tatuajes",
+          "duracionMin": 60,
+          "precioARS": 50000
+        },
+        {
+          "id": "7-3",
+          "nombre": "Tratamiento para estrías",
+          "duracionMin": 60,
+          "precioARS": 40000
+        }
+      ]
+    },
+    {
+      "nombre": "Masajes",
+      "archivo": "referencias/agendapro/08_masajes.png",
+      "servicios": [
+        {
+          "id": "8-1",
+          "nombre": "Corte + Botox",
+          "duracionMin": 60,
+          "precioARS": 28000,
+          "validar": [
+            "Confirmar categoría y denominación. Posible servicio de peluquería."
+          ]
+        },
+        {
+          "id": "8-2",
+          "nombre": "Drenaje linfático en piernas",
+          "duracionMin": 60,
+          "precioARS": 22000
+        },
+        {
+          "id": "8-3",
+          "nombre": "Masaje cuerpo completo",
+          "duracionMin": 60,
+          "precioARS": 22000
+        },
+        {
+          "id": "8-4",
+          "nombre": "Masaje descontracturante",
+          "duracionMin": 45,
+          "precioARS": 18000
+        },
+        {
+          "id": "8-5",
+          "nombre": "Mechas",
+          "duracionMin": 160,
+          "precioARS": 100000,
+          "validar": [
+            "Confirmar categoría y denominación. Posible servicio de peluquería."
+          ]
+        },
+        {
+          "id": "8-6",
+          "nombre": "Nutrición",
+          "duracionMin": 60,
+          "precioARS": 28000,
+          "validar": [
+            "Confirmar categoría y denominación. Posible servicio de peluquería.",
+            "Dos registros de Nutrición con distintos precios. Conservar ambos."
+          ]
+        },
+        {
+          "id": "8-7",
+          "nombre": "Nutrición",
+          "duracionMin": 60,
+          "precioARS": 30000,
+          "validar": [
+            "Confirmar categoría y denominación. Posible servicio de peluquería.",
+            "Dos registros de Nutrición con distintos precios. Conservar ambos."
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Peluquería",
+      "archivo": "referencias/agendapro/09_peluqueria.png",
+      "servicios": [
+        {
+          "id": "9-1",
+          "nombre": "Alisado",
+          "duracionMin": 240,
+          "precioARS": 60000
+        },
+        {
+          "id": "9-2",
+          "nombre": "Barrido de color",
+          "duracionMin": 60,
+          "precioARS": 50000
+        },
+        {
+          "id": "9-3",
+          "nombre": "Color",
+          "duracionMin": 60,
+          "precioARS": 50000
+        },
+        {
+          "id": "9-4",
+          "nombre": "Corte",
+          "duracionMin": 30,
+          "precioARS": 20000
+        }
+      ]
+    },
+    {
+      "nombre": "Tratamientos corporales",
+      "archivo": "referencias/agendapro/10_tratamientos_corporales.png",
+      "servicios": [
+        {
+          "id": "10-1",
+          "nombre": "Body Up glúteos + abdomen",
+          "duracionMin": 90,
+          "precioARS": 25000
+        },
+        {
+          "id": "10-2",
+          "nombre": "Glúteos UP + electroestimulación",
+          "duracionMin": 60,
+          "precioARS": 20000
+        }
+      ]
+    },
+    {
+      "nombre": "Tratamientos faciales",
+      "archivo": "referencias/agendapro/11_tratamientos_faciales.png",
+      "servicios": [
+        {
+          "id": "11-1",
+          "nombre": "Limpieza Facial profunda con extracciones",
+          "duracionMin": 120,
+          "precioARS": 35000
+        },
+        {
+          "id": "11-2",
+          "nombre": "Limpieza Facial profunda",
+          "duracionMin": 60,
+          "precioARS": 25000
+        },
+        {
+          "id": "11-3",
+          "nombre": "Limpieza hidratante",
+          "duracionMin": 60,
+          "precioARS": 22000
+        },
+        {
+          "id": "11-4",
+          "nombre": "Microneedling facial",
+          "duracionMin": 120,
+          "precioARS": 45000
+        },
+        {
+          "id": "11-5",
+          "nombre": "Peeling",
+          "duracionMin": 60,
+          "precioARS": 35000
+        },
+        {
+          "id": "11-6",
+          "nombre": "Tratamiento para acné",
+          "duracionMin": 90,
+          "precioARS": 40000
+        }
+      ]
+    }
+  ],
+  "experiencias": [
+    {
+      "foto": "rostro",
+      "nombre": "Rostro y cuidado facial",
+      "seleccion": [
+        "11-2",
+        "11-3",
+        "11-5"
+      ],
+      "alt": "Perfil iluminado con los ojos cerrados"
+    },
+    {
+      "foto": "mirada",
+      "nombre": "Cejas y pestañas",
+      "seleccion": [
+        "3-2",
+        "3-4",
+        "3-5"
+      ],
+      "alt": "Detalle de la mirada y las pestañas a contraluz"
+    },
+    {
+      "foto": "manos",
+      "nombre": "Manos y pies",
+      "seleccion": [
+        "1-1",
+        "1-4",
+        "1-7"
+      ],
+      "alt": "Mano con esmaltado francés que sostiene una cala"
+    },
+    {
+      "foto": "cabello",
+      "nombre": "Cabello",
+      "seleccion": [
+        "9-4",
+        "9-3",
+        "9-1"
+      ],
+      "alt": "Ondas de cabello castaño en movimiento"
+    },
+    {
+      "foto": "laser",
+      "nombre": "Depilación láser",
+      "seleccion": [
+        "5-1",
+        "5-8",
+        "5-7"
+      ],
+      "alt": "Piernas entre sombras botánicas y satén"
+    },
+    {
+      "foto": "cuerpo",
+      "nombre": "Cuidado corporal",
+      "seleccion": [
+        "10-1",
+        "10-2"
+      ],
+      "alt": "Cala junto al cuello de una modelo de espaldas"
+    },
+    {
+      "foto": "masajes",
+      "nombre": "Masajes",
+      "seleccion": [
+        "8-3",
+        "8-4",
+        "8-2"
+      ],
+      "alt": "Masaje de hombros sobre una toalla de algodón"
+    }
+  ]
+}

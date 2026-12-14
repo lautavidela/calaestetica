@@ -1,0 +1,83 @@
+.index {
+  display:grid; grid-template-rows:var(--nav) 1fr auto;
+  --nav:clamp(110px,15svh,170px);
+  --foot:clamp(76px,10.5svh,126px)
+}
+.index h1 { display:flex; align-items:center; gap:14px }
+.index h1 svg { width:17px; height:17px; stroke-width:1.6 }
+.index .credits { grid-template-columns:1fr auto }
+.index .credits small { color:#514b45; opacity:1 }
+.covers {
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(12px,1.35vw,32px);
+  min-height:max(500px,35vw)
+}
+.cover {
+  display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;
+  position:relative; isolation:isolate; padding:clamp(24px,2.55vw,60px);
+  background:#3b271f; color:white; transition:transform .22s var(--ease)
+}
+.cover-esencia { background:#020202 }
+.cover img,.cover::after { position:absolute; inset:0; width:100%; height:100%; z-index:-1 }
+.cover img {
+  object-position:97% 40%;
+  transition:transform 900ms var(--ease);
+  animation:print 1.2s var(--ease) backwards;
+}
+.cover-esencia img { object-position:50% 35%; object-fit:contain; mask-image:linear-gradient(black 65%,transparent 87%); animation-delay:.09s }
+.cover-momento img { object-position:10% 38%; animation-delay:.18s }
+.cover::after {
+  content:"";
+  background:linear-gradient(180deg,rgba(22,12,8,.29),transparent 21%,transparent 46%,rgba(20,10,5,.72) 100%);
+}
+.cover-esencia::after { background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 46%) }
+.folio { display:flex; align-items:center; gap:13px; font-size:clamp(14px,1.05vw,18px); letter-spacing:.08em; font-variant-numeric:tabular-nums }
+.folio::after { content:""; width:clamp(40px,3.5vw,72px); height:1px; background:currentColor; opacity:.8 }
+.cover-copy { display:grid; gap:clamp(24px,3.7svh,52px); animation:rise .85s .08s var(--ease) backwards }
+.cover-esencia .cover-copy { animation-delay:.17s }
+.cover-momento .cover-copy { animation-delay:.26s }
+.cover-title { font:450 4.25vw/.94 var(--serif); letter-spacing:-.037em }
+.cover-title em { display:block; font-weight:430 }
+.view { display:flex; align-items:center; gap:18px }
+.view svg { transition:translate .45s var(--ease); stroke-width:1.1 }
+.cover:focus-visible { outline-color:#20160f }
+@media (hover:hover) and (pointer:fine) {
+  .cover:hover { transform:translateY(-2px) }
+  .cover:hover img { transform:scale(1.03) }
+}
+.cover:is(:hover,:focus-visible) .view svg { translate:8px 0 }
+.cover:active { transform:scale(.995) }
+@keyframes print { from { scale:1.065; opacity:.6 } to { scale:1; opacity:1 } }
+@keyframes rise { from { opacity:.35; translate:0 12px } to { opacity:1; translate:0 0 } }
+@media (min-width:681px) and (max-aspect-ratio:1/1) {
+  .index { --nav:14svh; --foot:11svh }
+  .covers { min-height:640px }
+  .cover { padding:24px 16px }
+  .cover-belleza img { object-position:97% 50% }
+  .cover-esencia img { object-position:50% 40%; mask-image:linear-gradient(black 53%,transparent 70%) }
+  .cover-title { font-size:4.5vw }
+  .view { letter-spacing:.1em; gap:10px }
+}
+@media (max-width:680px) {
+  .index { --nav:92px; --foot:auto; --gutter:15px }
+  .index .mast { grid-template-columns:1fr 1fr }
+  .index .logo { grid-row:1; grid-column:1; justify-self:start; width:106px }
+  .index h1 { grid-column:2; justify-self:end!important; font-size:10px; gap:8px }
+  .index .mast .location { display:none }
+  .covers { grid-template-columns:1fr; grid-template-rows:repeat(3,1fr); min-height:570px; gap:10px }
+  .cover { padding:18px 22px }
+  .cover img { width:70%; left:auto }
+  .cover::after { background:linear-gradient(90deg,#261710 0%,#261710 30%,transparent 78%) }
+  .cover-esencia img { width:66%; left:auto; object-fit:cover; object-position:50% 32% }
+  .cover-esencia::after { background:linear-gradient(90deg,#000 34%,transparent 72%) }
+  .cover-momento img { width:61%; object-position:50% 22% }
+  .cover-momento::after { background:linear-gradient(90deg,#24140f 39%,transparent 74%) }
+  .cover-title { font-size:clamp(32px,8.6vw,45px); line-height:.94 }
+  .cover-copy { gap:16px }
+  .view { font-size:10px; gap:10px; letter-spacing:.12em }
+  .view svg { width:26px }
+  .folio { font-size:12px; gap:9px }
+  .folio::after { width:32px }
+  .index .credits { display:flex; flex-direction:column-reverse; padding:5px 0 15px }
+  .index .credits small { font-size:11.5px }
+  .index .socials { gap:26px }
+}

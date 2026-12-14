@@ -1,0 +1,72 @@
+.belleza { --bg:#29170e }
+.belleza .portrait {
+  position:absolute; inset:0; z-index:0; background:var(--bg)
+}
+.portrait img { object-position:56% 38% }
+.portrait img[data-subject="manos"] { object-position:50% 52% }
+.portrait img[data-subject="cuerpo"] { object-position:50% 56% }
+.portrait img[data-subject="cabello"] { object-position:50% 30% }
+.belleza .composition { z-index:2 }
+.belleza .hero::before {
+  position:absolute; inset:0; z-index:1; content:""; pointer-events:none;
+  background:linear-gradient(180deg,#190e0ba6,transparent 23%,transparent 50%,#130905bf 100%),
+    linear-gradient(90deg,#170b0673,transparent 45%,transparent 60%,#1a0c074a)
+}
+.belleza:not([data-current="rostro"]) .hero::before {
+  background:linear-gradient(180deg,#1b0c06c4,transparent 26%,#130905dd),
+    linear-gradient(90deg,#180c08ad,#180c0840 35%,transparent 55%,#1b0c0685)
+}
+.belleza h1 {
+  font:400 min(9.85vw,18svh)/.94 var(--serif); letter-spacing:-.04em;
+  position:absolute; inset:30% 0 auto
+}
+.belleza h1 span { display:block; white-space:nowrap }
+.belleza h1 span+span { width:fit-content; margin:.56em 0 0 auto }
+.portrait-book { position:absolute; top:calc(30% + min(9.85vw,18svh) + 25px); display:grid; justify-items:start; gap:24px }
+.portrait-book p, .botanical-book p { font-size:clamp(16px,1.22vw,22px); line-height:1.46; text-wrap:balance }
+.portrait-nav {
+  position:absolute; bottom:calc(var(--foot) + 4.5svh); width:100%; display:flex;
+  align-items:center; justify-content:space-between; gap:24px
+}
+.universes { display:flex; gap:clamp(24px,3.1vw,68px) }
+.universes button {
+  min-height:48px; width:3.15em; font:450 clamp(19px,1.7vw,34px)/1.2 var(--serif);
+  color:#fff8eddf; position:relative
+}
+.universes button:first-child { text-align:left }
+.universes button[aria-pressed=true] { color:#fff; font-style:italic }
+.universes button::after {
+  content:""; position:absolute; bottom:2px; left:0; width:100%; height:1px; background:currentColor;
+  transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease)
+}
+.universes button:is(:hover,[aria-pressed=true])::after { transform:scaleX(1) }
+.portrait-detail { text-align:right; max-width:52%; line-height:1.5; font-size:clamp(15px,1.09vw,19px) }
+@media (max-aspect-ratio:6/5), (max-width:850px) {
+  .belleza .composition { min-height:700px; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:calc(var(--foot) + 24px) }
+  .belleza h1, .portrait-book, .portrait-nav { position:static }
+  .belleza h1 { font-size:min(12vw,12svh) }
+  .belleza h1 span+span { margin-top: .05em }
+  .portrait-book { margin-block:clamp(20px,5svh,64px); gap:16px }
+  .portrait-nav { display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+  .portrait-detail { max-width:none; text-align:left; min-height:3em }
+  .portrait img { object-position:58% 27% }
+  .belleza .hero::before { background:linear-gradient(#12070499,transparent 22%,rgba(29,14,7,.1) 30%,#160b08eb 92%) }
+}
+@media (max-width:680px) {
+  .belleza .composition { min-height:690px; padding-bottom:calc(var(--foot) + 12px) }
+  .belleza h1 { font-size:min(17.9vw,9.3svh); line-height:.9 }
+  .belleza h1 span+span { text-align:right }
+  .portrait-book { display:contents }
+  .portrait-book p { margin-top:20px; font-size:15px }
+  .portrait-book br { display:none }
+  .portrait-book .btn { order:4; margin-top:14px }
+  .portrait-nav { gap:7px; margin-top:6px }
+  .universes { justify-content:space-between; gap:8px }
+  .universes button:last-child { text-align:right }
+  .universes button { font-size:clamp(19px,5.2vw,28px); min-height:44px }
+  .portrait-detail { font-size:14px; min-height:3em; text-wrap:balance }
+  .portrait img { object-position:60% 20%; height:88% }
+  .belleza .hero::before,.belleza:not([data-current="rostro"]) .hero::before {
+    background:linear-gradient(180deg,rgba(14,7,5,.58),transparent 19%,rgba(22,9,4,.3) 39%,#1f100ae6 73%,var(--bg) 88%)
+  }
+}

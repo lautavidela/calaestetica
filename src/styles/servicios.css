@@ -1,0 +1,40 @@
+dialog {
+  --ink:var(--p-ink); --bg:var(--ivory); --action:var(--p-accent);
+  width:min(1000px,92vw); max-width:none; max-height:92svh; padding:0;
+  border:0; color:var(--ink); background:var(--bg); overscroll-behavior:contain
+}
+dialog[open] { animation:arrival .45s var(--ease) }
+dialog::backdrop { background:rgba(14,8,4,.68) }
+@keyframes arrival { from { translate:0 14px; opacity:0 } }
+.showcase { display:grid; grid-template-columns:41% 59% }
+.dialog-body { padding:clamp(26px,3vw,54px); display:flex; flex-direction:column; gap:28px }
+.dialog-top, .dialog-actions { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.dialog-top h2 { font:500 clamp(34px,3.4vw,56px)/1 var(--serif); letter-spacing:-.035em }
+.dialog-top button { display:grid; place-items:center; width:44px; height:44px; flex:none; margin-right:-8px }
+.dialog-top button:hover svg { scale:1.08 }
+.dialog-list button {
+  display:grid; grid-template-columns:1fr auto; width:100%; min-height:50px;
+  padding-block:12px; text-align:left; border-top:1px solid #41353045; align-items:center
+}
+.dialog-list button:last-child { border-bottom:1px solid #41353045 }
+.dialog-list button[aria-pressed=true] { font-weight:600 }
+.dialog-list button svg { width:28px; opacity:0; transition:opacity .3s var(--ease) }
+.dialog-list button:is(:hover,[aria-pressed=true]) svg { opacity:1 }
+.dialog-list button:hover { color:#835334 }
+.examples { font-size:15px; line-height:1.5; grid-column:1/-1; color:#5d5046; font-weight:400; margin:6px 0 4px }
+.dialog-list button[aria-pressed=false] .examples { display:none }
+@media (max-width:850px) {
+  .showcase { grid-template-columns:32% 68% }
+  .dialog-actions .btn { gap:12px; padding-inline:15px }
+}
+@media (max-width:680px) {
+  dialog { width:100%; max-height:100svh; height:100svh; margin:0 }
+  .showcase { display:flex; flex-direction:column }
+  .dialog-visual { height:18svh; min-height:110px }
+  .dialog-visual img { object-position:50% 36% }
+  .dialog-body { padding:16px 20px; gap:16px }
+  .dialog-top h2 { font-size:34px }
+  .dialog-list button { padding-block:9px; min-height:46px; font-size:15px }
+  .dialog-actions { flex-direction:column; gap:4px }
+  .dialog-actions .btn { width:100% }
+}

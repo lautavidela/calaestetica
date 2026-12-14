@@ -1,0 +1,69 @@
+.esencia { --bg:#000; --ink:#faf6ef }
+.bloom {
+  position:absolute; inset:0; margin:auto; height:100%; width:min(69svh,49vw);
+  overflow:hidden; isolation:isolate; background:#000; transition:translate 1.35s var(--ease)
+}
+.bloom > img,.glimpse img { width:100%; height:100%; object-fit:contain; object-position:50% 100% }
+.glimpse {
+  position:absolute; inset:2px; opacity:0; mix-blend-mode:multiply;
+  transition:opacity .7s var(--ease);
+}
+.hero:has(.discover:focus-visible) .glimpse { opacity:.9 }
+@media (hover:hover) and (pointer:fine) {
+  .hero:has(.discover:hover) .glimpse { opacity:.9 }
+}
+.bloom > img {
+  animation:bloom 2s var(--ease) both; transform-origin:33% 100%
+}
+@keyframes bloom {
+  0% { filter:brightness(.16) saturate(0); clip-path:ellipse(14% 68% at 32% 89%); scale:.94 }
+  46% { filter:brightness(.77) saturate(.6) }
+  100% { filter:none; clip-path:ellipse(112% 140% at 32% 89%); scale:1 }
+}
+.esencia h1 { position:absolute; inset:28% 0 auto; font:400 min(8.25vw,14.5svh)/1 Italiana,Georgia,serif; letter-spacing:-.04em }
+.esencia h1 span { display:block }
+.esencia h1 span+span { margin-top:-.18em; text-align:right }
+.esencia h1 i { display:block; font:italic 400 .62em/.98 var(--serif); margin-right:2.65em; letter-spacing:-.025em }
+.botanical-book, .discover { position:absolute; bottom:calc(var(--foot) + 6.2svh) }
+.botanical-book { display:grid; gap:22px; justify-items:end; text-align:right; right:0 }
+.botanical-book p { font-size:clamp(16px,1.24vw,21px) }
+.discover { display:flex; gap:20px; align-items:center; font-size:clamp(16px,1.2vw,22px) }
+.bud {
+  width:clamp(75px,6.25vw,112px); aspect-ratio:.75; overflow:hidden; border-radius:50%
+}
+.bud img { width:100%; height:100%; transition:transform .8s var(--ease) }
+.discover:hover img { transform:scale(1.03) }
+.discover:hover svg { translate:6px 0 }
+@media (max-aspect-ratio:3/2) and (min-width:901px) {
+  .bloom { left:6% }
+}
+@media (min-aspect-ratio: 9/5) {
+  .esencia h1 { top:28%; font-size:min(8.2vw,14svh) }
+  .botanical-book { gap:18px }
+}
+@media (max-aspect-ratio: 9/10), (max-width:680px) {
+  .bloom { width:67vw; left:13%; bottom:18%; height:82% }
+  .bloom img { object-position:center; mask-image:linear-gradient(black 73%, transparent 95%) }
+  .esencia h1 { top:49%; font-size:10.2vw; text-shadow:0 3px 16px #000b }
+  .esencia h1 span+span { margin-top:-.1em }
+  .discover { gap:14px }
+}
+@media (min-width:681px) and (max-width:900px) and (min-aspect-ratio:9/10) {
+  .esencia h1 { top:35% }
+  .bloom { left:6% }
+  .discover { gap:12px }
+}
+@media (max-width:680px) {
+  .esencia .composition { min-height:700px; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:calc(var(--foot) + 10px) }
+  .bloom { width:86vw; left:0; top:6%; height:65%; bottom:auto }
+  .bloom img { object-position:center top }
+  .esencia h1 { position:static; font-size:min(15.2vw,8.5svh); margin-bottom:20px; text-shadow:0 3px 20px #000 }
+  .esencia h1 span+span { margin-top:-.14em }
+  .esencia h1 i { display:inline; margin-right:0 }
+  .botanical-book,.discover { position:static }
+  .botanical-book { gap:15px; justify-items:stretch; text-align:center }
+  .botanical-book p { font-size:15px }
+  .discover { font-size:14px; gap:10px; margin-top:6px; justify-content:center; min-height:46px }
+  .bud { display:none }
+  .discover svg { width:25px }
+}
